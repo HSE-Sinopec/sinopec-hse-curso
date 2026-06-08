@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cultura HSE — SINOPEC Ecuador</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#CC0000;--dred:#990000;--blk:#111;--wht:#fff;
+  --gray:#F5F5F5;--gray2:#E8E8E8;--gray3:#888;
+  --green:#00843D;--blue:#003087;--gold:#C9A227;--orange:#E87722;
+  --shadow:0 2px 12px rgba(0,0,0,.1);
+  --radius:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#F0F0F0;color:#222;min-height:100vh;overflow-x:hidden}
+
+/* ── HEADER ── */
+#hdr{position:sticky;top:0;z-index:100;background:#fff;border-bottom:3px solid var(--red);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#hdr-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;max-width:900px;margin:0 auto}
+#hdr-logo{display:flex;align-items:center;gap:10px}
+#hdr-logo img{height:36px;object-fit:contain}
+#hdr-logo-text{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:#333;line-height:1.3}
+#hdr-logo-text span{color:var(--red)}
+#prog-wrap{display:flex;align-items:center;gap:8px}
+#prog-bar{width:100px;height:5px;background:#E0E0E0;border-radius:3px;overflow:hidden}
+#prog-fill{height:100%;background:var(--red);border-radius:3px;transition:width .4s;width:0}
+#prog-txt{font-size:12px;font-weight:600;color:var(--red);font-family:'Oswald',sans-serif;min-width:30px}
+
+/* ── PAGES ── */
+.page{display:none}.page.active{display:block}
+
+/* ── HERO ── */
+#hero{min-height:100vh;background:linear-gradient(160deg,#111 0%,#1A0000 60%,#330000 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(204,0,0,.04) 50px),repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(204,0,0,.04) 50px);pointer-events:none}
+.hero-logo-wrap{margin-bottom:20px;animation:fadeDown .8s ease}
+.hero-logo-wrap img{height:70px;max-width:200px;object-fit:contain}
+.hero-logo-fallback{display:none;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);border-radius:6px;padding:8px 20px;color:#fff;font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:3px}
+.hero-badge{display:inline-block;background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;padding:5px 16px;margin-bottom:16px;animation:fadeUp .8s .2s both}
+#hero h1{font-family:'Oswald',sans-serif;font-size:clamp(30px,7vw,64px);font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:2px;line-height:1.1;margin-bottom:12px;animation:fadeUp .8s .3s both}
+#hero h1 span{color:var(--red)}
+.hero-tagline{color:#AAA;font-size:clamp(13px,3vw,17px);font-style:italic;margin-bottom:28px;animation:fadeUp .8s .4s both}
+.hero-stats{display:flex;gap:clamp(16px,4vw,40px);justify-content:center;flex-wrap:wrap;margin-bottom:24px;animation:fadeUp .8s .5s both}
+.hero-stat .n{font-family:'Oswald',sans-serif;font-size:clamp(28px,5vw,42px);font-weight:700;color:var(--red)}
+.hero-stat .l{font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase}
+.zero-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;animation:fadeUp .8s .6s both}
+.zpill{background:rgba(204,0,0,.15);border:1px solid rgba(204,0,0,.4);color:#FF9999;font-size:11px;letter-spacing:1px;padding:6px 14px;border-radius:3px}
+.btn-red{display:inline-block;background:var(--red);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:3px;padding:16px 48px;cursor:pointer;text-transform:uppercase;border-radius:4px;transition:background .2s,transform .15s;-webkit-appearance:none}
+.btn-red:active{background:var(--dred);transform:scale(.97)}
+.btn-red:hover{background:#E60000}
+
+/* ── REGISTRATION ── */
+#pg-reg{background:#F8F8F8;min-height:100vh;padding:24px 16px 60px}
+.pg-max{max-width:600px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:24px}
+.sec-eyebrow{font-size:11px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:8px;font-family:'Oswald',sans-serif}
+.sec-title{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#111;text-transform:uppercase;letter-spacing:1px}
+.sec-sub{color:#666;font-size:14px;margin-top:6px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;border-top:4px solid var(--red)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#666;font-weight:600;font-family:'Oswald',sans-serif}
+.fg label span{color:var(--red)}
+.fg input,.fg select,.fg textarea{border:1.5px solid #DDD;border-radius:5px;padding:11px 13px;font-size:15px;color:#222;background:#fff;font-family:'Inter',sans-serif;transition:border .2s;-webkit-appearance:none;width:100%}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--red)}
+.accept-row{display:flex;gap:12px;align-items:flex-start;padding:14px;background:#FFF5F5;border:1.5px solid #FFCCCC;border-radius:5px;grid-column:1/-1}
+.accept-row input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--red);flex-shrink:0;cursor:pointer}
+.accept-row label{font-size:13px;color:#555;cursor:pointer;line-height:1.5}
+.btn-center{text-align:center;margin-top:24px}
+
+/* ── MODULE HERO ── */
+.mod-hero{color:#fff;padding:clamp(28px,5vw,48px) 20px;text-align:center}
+.mh1{background:linear-gradient(135deg,#1C1C1C,#2D1010)}
+.mh2{background:linear-gradient(135deg,#003087,#001A44)}
+.mh3{background:linear-gradient(135deg,#1A0A00,#3D1A00)}
+.mh4{background:linear-gradient(135deg,#0A1A0A,#00330A)}
+.mh5{background:linear-gradient(135deg,#1A1A00,#333300)}
+.mh6{background:linear-gradient(135deg,#1A0000,#440000)}
+.mh7{background:linear-gradient(135deg,#0A0A1A,#000044)}
+.mh8{background:linear-gradient(135deg,#001428,#003087)}
+.mh9{background:linear-gradient(135deg,#330000,#CC0000)}
+.mh10{background:linear-gradient(135deg,#001A00,#004400)}
+.mod-meta{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.mod-num{font-family:'Oswald',sans-serif;font-size:48px;font-weight:700;color:rgba(255,255,255,.08);line-height:1}
+.mod-tag{background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;padding:3px 12px}
+.mod-title{font-family:'Oswald',sans-serif;font-size:clamp(20px,5vw,36px);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.mod-sub{color:rgba(255,255,255,.6);font-size:13px}
+.mod-dur{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:2px;margin-top:6px;font-family:'Oswald',sans-serif}
+
+/* ── MODULE BODY ── */
+.mod-body{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+.blk{margin-bottom:36px}
+.blk-title{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#111;padding-bottom:8px;border-bottom:3px solid var(--red);margin-bottom:16px}
+
+/* ── GRID ELEMENTS ── */
+.el-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.el-item{display:flex;gap:12px;align-items:flex-start;background:#fff;padding:14px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.el-num{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.el-item strong{font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px}
+.el-item p{font-size:12px;color:#666;line-height:1.6;margin:0}
+
+/* ── PILLARS ── */
+.pillar{background:#fff;border-radius:var(--radius);padding:14px 14px 14px 60px;box-shadow:var(--shadow);position:relative;margin-bottom:10px}
+.pillar-n{position:absolute;left:0;top:0;bottom:0;width:46px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:#fff;border-radius:var(--radius) 0 0 var(--radius)}
+.pillar h4{font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.pillar p{font-size:13px;color:#555;line-height:1.6}
+
+/* ── ZERO CARDS ── */
+.zero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.zero-c{background:#1C2340;color:#fff;border-radius:var(--radius);padding:20px;text-align:center}
+.zero-ttl{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;color:#FF9999;margin-bottom:8px;text-transform:uppercase}
+.zero-c p{font-size:12px;color:#AAA;line-height:1.6}
+
+/* ── PHVA ── */
+.phva-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.phva-c{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.phva-c::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.phva-p::before{background:var(--blue)}.phva-h::before{background:var(--green)}.phva-v::before{background:var(--orange)}.phva-a::before{background:var(--red)}
+.phva-ltr{font-family:'Oswald',sans-serif;font-size:52px;font-weight:700;color:rgba(0,0,0,.05);position:absolute;right:8px;top:-4px}
+.phva-c h4{font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;margin-bottom:8px}
+.phva-c ul{padding-left:16px}
+.phva-c li{font-size:12px;color:#555;margin-bottom:4px;line-height:1.5}
+
+/* ── ACCORDION ── */
+.acc-item{background:#fff;border-radius:var(--radius);margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden}
+.acc-hd{background:#2D2D2D;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.acc-hd:active{background:#222}
+.acc-icon{font-size:11px;color:#AAA;transition:transform .3s;margin-left:auto;flex-shrink:0}
+.acc-num{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red);min-width:28px}
+.acc-lbl{font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.5px;flex:1;line-height:1.3}
+.acc-body{display:none;padding:16px;border-top:2px solid var(--red)}
+.acc-body.open{display:block}
+.acc-row{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+@media(min-width:600px){.acc-row{grid-template-columns:1fr 1fr}}
+.acc-row>div{font-size:13px;color:#444;line-height:1.7;padding:12px;background:#F8F8F8;border-radius:6px}
+.acc-row strong{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:#111;display:block;margin-bottom:4px;text-transform:uppercase}
+.acc-row ul{padding-left:14px;margin-top:4px}
+.acc-row li{font-size:12px;margin-bottom:3px;line-height:1.5}
+.case-real{background:#FFF0F0;padding:12px;border-radius:6px;border-left:3px solid var(--red)}
+.case-real strong{font-size:11px;letter-spacing:1px;color:var(--red);display:block;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.case-real p{font-size:12px;color:#555;line-height:1.5}
+
+/* ── VIDEO BUTTON ── */
+.vbtn{display:flex;align-items:center;gap:12px;background:#111;color:#fff;text-decoration:none;padding:12px 16px;border-radius:6px;margin-top:10px;border:2px solid var(--red);transition:background .2s}
+.vbtn:active{background:#330000}
+.vbtn-play{width:36px;height:36px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.vbtn-text{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;flex:1}
+
+/* ── POLICY ACCORDION ── */
+.pol-item{border-radius:var(--radius);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+.pol-hd{background:var(--dred);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pol-hd:active{background:#660000}
+.pol-icon{font-size:20px;flex-shrink:0}
+.pol-name{font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.5px;flex:1;line-height:1.3}
+.pol-arr{font-size:11px;color:rgba(255,255,255,.6);transition:transform .3s;flex-shrink:0}
+.pol-body{display:none;padding:16px;background:#fff;border-top:2px solid var(--red)}
+.pol-body.open{display:block}
+.pol-desc{font-size:13px;color:#444;line-height:1.7;margin-bottom:12px}
+.pol-points{list-style:none;padding:0}
+.pol-points li{padding:8px 0 8px 22px;border-bottom:1px solid #EEE;font-size:13px;color:#333;position:relative;line-height:1.5}
+.pol-points li::before{content:'▸';color:var(--red);position:absolute;left:0}
+.pol-doc-btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;padding:10px 18px;border-radius:4px;margin-top:12px;transition:background .2s}
+.pol-doc-btn:active{background:var(--dred)}
+
+/* ── PROHIBITIONS ── */
+.prohib-list{display:flex;flex-direction:column;gap:10px}
+.prohib-item{display:flex;gap:12px;align-items:flex-start;background:#fff;padding:14px;border-radius:var(--radius);box-shadow:var(--shadow);border-left:4px solid var(--red)}
+.prohib-item.cond{border-left-color:#333}
+.prohib-icon{font-size:18px;flex-shrink:0;margin-top:2px}
+.prohib-item h4{font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.prohib-item p{font-size:12px;color:#555;line-height:1.6;margin:0}
+
+/* ── CONDUCT GRID ── */
+.cond-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.cond-c{background:#fff;padding:16px;border-radius:var(--radius);box-shadow:var(--shadow);border-top:3px solid var(--green)}
+.cond-c.bad{border-top-color:var(--red)}
+.cond-c .ci{font-size:24px;margin-bottom:8px}
+.cond-c h4{font-family:'Oswald',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.cond-c p{font-size:12px;color:#555;line-height:1.5}
+
+/* ── CASE STUDY ── */
+.case-box{background:#1C2340;color:#fff;padding:20px;border-radius:var(--radius);margin:20px 0;border-left:4px solid var(--red)}
+.case-lbl{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;color:var(--red);margin-bottom:8px;text-transform:uppercase}
+.case-q{font-family:'Oswald',sans-serif;font-size:15px;line-height:1.4;margin-bottom:16px}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-btn{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);border-radius:6px;padding:12px 14px;font-size:13px;color:#CCC;cursor:pointer;text-align:left;line-height:1.5;transition:all .15s;-webkit-appearance:none;width:100%}
+.q-btn:not(:disabled):active{background:rgba(255,255,255,.12)}
+.q-btn.correct{background:rgba(0,132,61,.25)!important;border-color:#00843D!important;color:#6FD9A0!important}
+.q-btn.wrong{background:rgba(204,0,0,.2)!important;border-color:#CC0000!important;color:#FF8888!important}
+.q-btn:disabled{cursor:default}
+.fb-box{margin-top:12px;padding:12px;border-radius:6px;font-size:13px;line-height:1.6;display:none}
+.fb-ok{background:rgba(0,132,61,.15);border:1.5px solid #00843D;color:#6FD9A0}
+.fb-err{background:rgba(204,0,0,.12);border:1.5px solid #CC0000;color:#FF9999}
+
+/* ── SWA ── */
+.swa-hero{display:flex;gap:20px;align-items:center;background:#2D2D40;border-radius:var(--radius);padding:20px;margin-bottom:20px;flex-wrap:wrap}
+.swa-pulse{width:80px;height:80px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(204,0,0,.6)}70%{box-shadow:0 0 0 16px rgba(204,0,0,0)}100%{box-shadow:0 0 0 0 rgba(204,0,0,0)}}
+.swa-stop{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:2px}
+.swa-text h3{font-family:'Oswald',sans-serif;font-size:18px;color:#fff;line-height:1.3;margin-bottom:6px}
+.swa-text p{font-size:13px;color:#AAA;line-height:1.6}
+.swa-steps{display:flex;flex-direction:column;gap:8px}
+.swa-step{display:flex;gap:10px;align-items:flex-start;background:#fff;padding:12px;border-radius:6px}
+.swa-n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.swa-step span:last-child{font-size:13px;color:#333;line-height:1.5}
+
+/* ── COMMITMENTS ── */
+.commit-list{display:flex;flex-direction:column;gap:10px}
+.commit-item{display:flex;gap:12px;align-items:flex-start;background:#fff;padding:14px;border-radius:var(--radius);box-shadow:var(--shadow);border-left:4px solid var(--red)}
+.commit-item input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--red);flex-shrink:0;cursor:pointer}
+.commit-item label{font-size:13px;color:#333;cursor:pointer;line-height:1.6}
+
+/* ── SIGNATURE ── */
+#sig-section{display:none;margin-top:20px}
+.sig-pad-wrap{border:2px solid var(--red);border-radius:6px;background:#FAFAFA;overflow:hidden;touch-action:none}
+#sigCanvas{display:block;width:100%;cursor:crosshair}
+.sig-btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sig-btn{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;padding:10px 20px;border-radius:4px;cursor:pointer;border:none;text-transform:uppercase;-webkit-appearance:none}
+.sig-btn-clear{background:#555;color:#fff}
+.sig-btn-dl{background:var(--green);color:#fff}
+.sig-btn-clear:active{background:#333}
+.sig-btn-dl:active{background:#006630}
+
+/* ── TEST ── */
+#pg-test .mod-body{padding-bottom:40px}
+.test-info{background:#FFF8F0;border:1.5px solid var(--orange);padding:14px 16px;border-radius:var(--radius);font-size:13px;color:#555;text-align:center;margin-bottom:20px}
+.q-card{background:#fff;border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow);border-left:4px solid #DDD;transition:border-color .3s}
+.q-card.ans{border-left-color:var(--red)}
+.q-num{font-size:10px;letter-spacing:2px;color:#888;margin-bottom:6px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.q-text{font-family:'Oswald',sans-serif;font-size:15px;color:#111;margin-bottom:14px;line-height:1.4}
+.q-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#F8F8F8;border-radius:5px;margin-bottom:6px;font-size:13px;color:#333;cursor:pointer;border:1px solid transparent;transition:background .15s}
+.q-opt:active{background:#FFF0F0}
+.q-opt input{accent-color:var(--red);margin-top:2px;flex-shrink:0}
+#test-prog{background:#E0E0E0;height:6px;border-radius:3px;margin-bottom:20px;overflow:hidden}
+#test-prog-fill{height:100%;background:var(--red);border-radius:3px;transition:width .4s;width:0}
+#submit-btn{display:none}
+
+/* ── RESULT ── */
+#pg-result .mod-body{text-align:center;padding:40px 20px}
+.result-icon{font-size:72px;margin-bottom:12px}
+.result-h{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;text-transform:uppercase}
+.result-p{font-size:16px;color:#555;margin:8px 0 20px}
+.result-ok{color:var(--green)}
+.result-fail{color:var(--red)}
+.result-box{display:inline-block;padding:16px 32px;border-radius:var(--radius);font-size:14px;margin-bottom:20px}
+.result-box-ok{background:#E8F5E9;border:2px solid var(--green);color:#005C2A}
+.result-box-fail{background:#FFF0F0;border:2px solid var(--red);color:#770000}
+.result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* ── CERTIFICATE ── */
+.cert-wrap{max-width:700px;margin:0 auto}
+.cert{background:#fff;border:5px double #222;padding:clamp(20px,4vw,40px);position:relative;border-radius:4px}
+.cert-corner{position:absolute;width:36px;height:36px;border-color:var(--red);border-style:solid}
+.cc-tl{top:10px;left:10px;border-width:3px 0 0 3px}
+.cc-tr{top:10px;right:10px;border-width:3px 3px 0 0}
+.cc-bl{bottom:10px;left:10px;border-width:0 0 3px 3px}
+.cc-br{bottom:10px;right:10px;border-width:0 3px 3px 0}
+.cert-stripe{background:var(--red);height:6px;margin-bottom:20px}
+.cert-logo-area{text-align:center;margin-bottom:10px}
+.cert-logo-area img{height:50px;object-fit:contain}
+.cert-co{font-size:11px;letter-spacing:2px;color:#888;text-transform:uppercase;text-align:center;margin-bottom:2px;font-family:'Oswald',sans-serif}
+.cert-title{font-family:'Oswald',sans-serif;font-size:clamp(20px,5vw,34px);font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:3px;color:#111}
+.cert-stitle{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-align:center;color:var(--red);margin-bottom:10px}
+.cert-div{border:none;border-top:1px solid #DDD;margin:12px 0}
+.cert-label{text-align:center;font-size:13px;color:#888;font-style:italic}
+.cert-name{font-family:'Oswald',sans-serif;font-size:clamp(22px,5vw,30px);font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:2px;color:#111;margin:6px 0}
+.cert-role{font-size:14px;text-align:center;color:#666;margin-bottom:10px}
+.cert-scores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.cert-score-box{background:#F8F8F8;border:1px solid #DDD;padding:10px 16px;text-align:center;border-radius:6px}
+.cert-sv{font-family:'Oswald',sans-serif;font-size:18px;color:var(--red);font-weight:700}
+.cert-sl{font-size:10px;letter-spacing:1px;color:#888;text-transform:uppercase}
+.cert-code{background:#111;color:#fff;font-family:monospace;font-size:11px;letter-spacing:2px;padding:6px 16px;display:inline-block;margin:10px 0}
+.cert-sigs{display:flex;justify-content:space-between;gap:16px;margin-top:16px;flex-wrap:wrap}
+.cert-sig{flex:1;min-width:120px;text-align:center}
+.csig-line{border-bottom:1.5px solid #333;height:36px;margin-bottom:5px}
+.csig-name{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+.csig-title{font-size:10px;color:#888}
+.cert-bot{background:var(--red);height:5px;margin-top:16px}
+
+/* ── NAV BUTTONS ── */
+.mod-nav{display:flex;justify-content:space-between;padding:16px;border-top:1px solid #E0E0E0;background:#fff;position:sticky;bottom:0;z-index:10;margin-top:20px}
+.nav-prev{background:#fff;color:#555;border:1.5px solid #CCC;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;padding:10px 20px;border-radius:4px;cursor:pointer;text-transform:uppercase}
+.nav-next{background:var(--red);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;padding:10px 20px;border-radius:4px;cursor:pointer;text-transform:uppercase}
+.nav-prev:active{background:#EEE}
+.nav-next:active{background:var(--dred)}
+
+/* ── INFO BOXES ── */
+.info-warn{background:#FFF0F0;border-left:4px solid var(--red);padding:12px 16px;border-radius:0 6px 6px 0;font-size:13px;color:#CC0000;margin-bottom:16px;line-height:1.5}
+.info-ok{background:#E8F5E9;border:2px solid var(--green);padding:14px 16px;border-radius:var(--radius);font-size:13px;color:#005C2A;line-height:1.5;margin:12px 0}
+.reg-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.reg-list-item{display:flex;gap:8px;background:#F8F8F8;padding:10px 14px;border-radius:5px;font-size:12px;line-height:1.5}
+.reg-list-item::before{content:'✖';color:var(--red);font-weight:700;flex-shrink:0}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PRINT ── */
+@media print{#hdr,.mod-nav,.cert-actions{display:none!important}body{background:#fff}.cert{border:6px double #000}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div id="hdr-inner">
+    <div id="hdr-logo">
+      <img src="https://drive.google.com/uc?export=view&id=11Ld7ATPOFHC0BSDQA9mGnlO6DaugE7l9" alt="SINOPEC" onerror="this.style.display='none';document.getElementById('hdr-fb').style.display='block'">
+      <span id="hdr-fb" style="display:none;font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;color:var(--red)">SINOPEC</span>
+      <div id="hdr-logo-text">SINOPEC ECUADOR<br><span>CULTURA HSE</span></div>
+    </div>
+    <div id="prog-wrap">
+      <div id="prog-bar"><div id="prog-fill"></div></div>
+      <span id="prog-txt">0%</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div id="pg-hero" class="page active">
+  <div id="hero">
+    <div class="hero-logo-wrap">
+      <img src="https://drive.google.com/uc?export=view&id=11Ld7ATPOFHC0BSDQA9mGnlO6DaugE7l9" alt="SINOPEC" style="height:70px;max-width:200px;object-fit:contain" onerror="this.style.display='none';document.getElementById('hero-fb').style.display='inline-block'">
+      <div id="hero-fb" class="hero-logo-fallback">SINOPEC</div>
+    </div>
+    <div class="hero-badge">PROGRAMA DE INDUCCIÓN HSE</div>
+    <h1>CULTURA HSE<br><span>SINOPEC</span> ECUADOR</h1>
+    <p class="hero-tagline">"Trabajando Seguro, Protegiendo Vidas y el Medio Ambiente"</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="n">8</div><div class="l">Horas</div></div>
+      <div class="hero-stat"><div class="n">10</div><div class="l">Módulos</div></div>
+      <div class="hero-stat"><div class="n">50</div><div class="l">Preguntas</div></div>
+      <div class="hero-stat"><div class="n">80%</div><div class="l">Aprobación</div></div>
+    </div>
+    <div class="zero-row">
+      <div class="zpill">CERO LESIONES</div>
+      <div class="zpill">CERO CONTAMINACIÓN</div>
+      <div class="zpill">CERO ACCIDENTES</div>
+    </div>
+    <button class="btn-red" onclick="go('pg-reg')">INICIAR CURSO ▶</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ REGISTRO ═══════════════════════ -->
+<div id="pg-reg" class="page">
+  <div id="pg-reg" style="background:#F8F8F8;min-height:100vh;padding:24px 16px 60px">
+    <div class="pg-max">
+      <div class="sec-head">
+        <div class="sec-eyebrow">PASO 1 DE 12</div>
+        <div class="sec-title">REGISTRO</div>
+        <div class="sec-sub">Complete sus datos para iniciar el curso</div>
+      </div>
+      <div class="card">
+        <div class="fgrid">
+          <div class="fg"><label>Nombres <span>*</span></label><input type="text" id="r_nom" placeholder="Sus nombres" autocomplete="given-name"></div>
+          <div class="fg"><label>Apellidos <span>*</span></label><input type="text" id="r_ape" placeholder="Sus apellidos" autocomplete="family-name"></div>
+          <div class="fg"><label>Cédula / Pasaporte <span>*</span></label><input type="text" id="r_ced" placeholder="Número de identificación" inputmode="numeric"></div>
+          <div class="fg"><label>Cargo / Posición <span>*</span></label><input type="text" id="r_car" placeholder="Ej: Driller, Mecánico, HSE..."></div>
+          <div class="fg full"><label>Taladro / Facilidad <span>*</span></label>
+            <select id="r_tal">
+              <option value="">-- Seleccione --</option>
+              <optgroup label="RIGS DE PERFORACIÓN">
+                <option>Rig 903</option><option>Rig 904</option><option>Rig 905</option>
+                <option>Rig 932</option><option>Rig 933</option><option>Rig 976</option>
+                <option>Rig 127</option><option>Rig 129</option><option>Rig 156</option>
+                <option>Rig 168</option><option>Rig 183</option><option>Rig 185</option>
+                <option>Rig 191</option><option>Rig 219</option><option>Rig 248</option><option>Rig 220</option>
+              </optgroup>
+              <optgroup label="BASES">
+                <option>CSG Team</option><option>OCTG</option><option>Fluidos 1011</option>
+                <option>CRI</option><option>Control de Sólidos</option><option>Service</option>
+                <option>Pañaturi</option><option>Contratista</option><option>Otro</option>
+              </optgroup>
+            </select>
+          </div>
+
+        </div>
+        <div class="btn-center"><button class="btn-red" onclick="registrar()">COMENZAR ▶</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MOD 1 ═══════════════════════ -->
+<div id="pg-m1" class="page">
+  <div class="mod-hero mh1">
+    <div class="mod-meta"><span class="mod-num">01</span><span class="mod-tag">FUNDAMENTOS</span></div>
+    <div class="mod-title">CULTURA DE SEGURIDAD</div>
+    <div class="mod-sub">Filosofía HSE · Metas Zero · 8 Elementos del Sistema</div>
+    <div class="mod-dur">⏱ 50 MIN · MÓDULO 1 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div class="blk">
+      <div class="blk-title">🎯 Filosofía HSE SINOPEC</div>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num">1</div><div><strong>HSE ES LA MÁXIMA PRIORIDAD</strong><p>"HSE先于一切、高于一切、重于一切" — HSE es la máxima prioridad, lo más importante y por encima de todo.</p></div></div>
+        <div class="el-item"><div class="el-num">2</div><div><strong>TODOS LOS ACCIDENTES SON PREVENIBLES</strong><p>"一切事故都是可以预防和避免的" — Todos los accidentes pueden prevenirse y evitarse. No existe el accidente inevitable.</p></div></div>
+        <div class="el-item"><div class="el-num">3</div><div><strong>TOLERANCIA CERO A INFRACCIONES</strong><p>"对于一切违章行为零容忍" — Tolerancia cero para todas las infracciones. Sin excepciones.</p></div></div>
+        <div class="el-item"><div class="el-num">4</div><div><strong>GESTIÓN INTEGRAL 24/7</strong><p>"坚持全员、全过程、全天候、全方位管理" — Cumplir todos los procesos, las 24 horas del día, gestión integral de seguridad.</p></div></div>
+        <div class="el-item"><div class="el-num">5</div><div><strong>SEGURIDAD POR DISEÑO Y GESTIÓN</strong><p>"安全源于设计，安全源于管理，安全源于责任" — La seguridad se basa en la planificación, el diseño, la gestión y las responsabilidades de cada integrante.</p></div></div>
+        <div class="el-item"><div class="el-num">6</div><div><strong>PRIMERO LA SEGURIDAD</strong><p>"安全第一，预防为主，综合治理" — Primero la seguridad, prevalece la prevención, control integral en la estructura organizacional.</p></div></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">🏅 Metas Zero</div>
+      <div class="zero-grid">
+        <div class="zero-c"><div class="zero-ttl">零伤害 · CERO ACCIDENTES</div><p>Ningún trabajador debe sufrir lesiones. Toda lesión es prevenible con la actitud y herramientas correctas.</p></div>
+        <div class="zero-c"><div class="zero-ttl">零污染 · CERO CONTAMINACIÓN</div><p>Cero eventos de contaminación. Proteger el entorno amazónico es un compromiso no negociable de SINOPEC Ecuador.</p></div>
+        <div class="zero-c"><div class="zero-ttl">零事故 · CERO DAÑOS A PROPIEDAD</div><p>Cero daños a la propiedad propia o del cliente. El cuidado de los activos es responsabilidad de todos.</p></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">🏗️ Los 8 Elementos del Sistema de Gestión HSE</div>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num">1</div><div><strong>Liderazgo y Compromiso</strong><p>Alta dirección comprometida con recursos y rendición de cuentas en todos los niveles.</p></div></div>
+        <div class="el-item"><div class="el-num">2</div><div><strong>Políticas y Objetivos</strong><p>Políticas documentadas y metas medibles alineadas a la estrategia corporativa SINOPEC.</p></div></div>
+        <div class="el-item"><div class="el-num">3</div><div><strong>Organización y Competencias</strong><p>Roles definidos, capacitación verificada para cada cargo operativo en campo.</p></div></div>
+        <div class="el-item"><div class="el-num">4</div><div><strong>Gestión de Riesgos</strong><p>HAZOP, What-If, JHA/JSA y controles efectivos aplicados en la fuente del peligro.</p></div></div>
+        <div class="el-item"><div class="el-num">5</div><div><strong>Planificación</strong><p>Planes de respuesta a emergencias, gestión ambiental y gestión del cambio (MOC).</p></div></div>
+        <div class="el-item"><div class="el-num">6</div><div><strong>Implementación</strong><p>Permisos de trabajo (PTW), procedimientos operativos estándar y prácticas de trabajo seguro.</p></div></div>
+        <div class="el-item"><div class="el-num">7</div><div><strong>Evaluación del Desempeño</strong><p>KPIs, auditorías internas/externas, investigación de incidentes e inspecciones periódicas.</p></div></div>
+        <div class="el-item"><div class="el-num">8</div><div><strong>Mejora Continua</strong><p>CAPA, lecciones aprendidas, revisión gerencial y mejora del desempeño HSE cada ciclo.</p></div></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">🏛️ Política de Seguridad — Los 5 Principios</div>
+      <div class="pillar"><div class="pillar-n">01</div><h4>以人为本 — ORIENTADA A LAS PERSONAS</h4><p>El bienestar del trabajador es el centro de toda decisión operativa. Las personas son el activo más valioso de SINOPEC.</p></div>
+      <div class="pillar"><div class="pillar-n">02</div><h4>安全第一 — PRIMERO LA SEGURIDAD</h4><p>La seguridad está por encima de la producción, los plazos y los costos. Ningún indicador operacional justifica comprometer una vida.</p></div>
+      <div class="pillar"><div class="pillar-n">03</div><h4>预防为主 — PREVALECE LA PREVENCIÓN</h4><p>Es mejor prevenir que corregir. Identificar y eliminar peligros antes de que se conviertan en accidentes es la prioridad.</p></div>
+      <div class="pillar"><div class="pillar-n">04</div><h4>综合治理 — CONTROL INTEGRAL</h4><p>Control integral en seguridad de la estructura organizacional. Todos los niveles participan activamente en la gestión HSE.</p></div>
+      <div class="pillar"><div class="pillar-n">05</div><h4>零容忍 — TOLERANCIA CERO</h4><p>Tolerancia cero para todas las infracciones. Las normas de seguridad se cumplen siempre, sin excepciones y sin justificaciones.</p></div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">📄 Documento Oficial — Cultura de Seguridad SINOPEC</div>
+      <p style="font-size:13px;color:#555;margin-bottom:14px">Documento oficial de Cultura de Seguridad de SINOPEC (中国石化安全文化) — Metas de Seguridad, Filosofía HSE, Prohibiciones y Reglas para Salvar Vidas.</p>
+      <div style="border:2px solid var(--red);border-radius:var(--radius);overflow:hidden;margin-bottom:4px">
+        <div style="background:var(--red);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:18px">📄</span>
+          <span style="font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;flex:1">Cultura de Seguridad — 中国石化安全文化</span>
+          <a href="https://drive.google.com/file/d/1h6opHd1Bw6O-7kGM3OsqvXKOqwfst0N6/view?usp=sharing" target="_blank" style="background:#fff;color:var(--red);text-decoration:none;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;padding:6px 14px;border-radius:3px;text-transform:uppercase;white-space:nowrap">ABRIR PDF →</a>
+        </div>
+        <div style="padding:16px;background:#fff">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+            <div style="background:#FFF0F0;border-left:3px solid var(--red);padding:12px;border-radius:0 4px 4px 0">
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--red);margin-bottom:8px;text-transform:uppercase">安全目标 · METAS DE SEGURIDAD</div>
+              <div style="font-size:12px;color:#333;line-height:2">
+                ✅ <strong>零伤害</strong> — Cero accidentes<br>
+                ✅ <strong>零污染</strong> — Cero contaminación<br>
+                ✅ <strong>零事故</strong> — Cero daños a la propiedad
+              </div>
+            </div>
+            <div style="background:#F0F4FF;border-left:3px solid #003087;padding:12px;border-radius:0 4px 4px 0">
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:#003087;margin-bottom:8px;text-transform:uppercase">HSE理念 · FILOSOFÍA HSE</div>
+              <div style="font-size:12px;color:#333;line-height:1.7">
+                ✅ HSE先于一切、高于一切、重于一切<br>
+                <em style="color:#666;font-size:11px">HSE es la máxima prioridad por encima de todo.</em><br><br>
+                ✅ 一切事故都是可以预防和避免的。<br>
+                <em style="color:#666;font-size:11px">Todos los accidentes pueden prevenirse.</em>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="background:#FFF8F8;border:1px solid #FFD0D0;border-radius:4px;padding:12px">
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--red);margin-bottom:8px;text-transform:uppercase">安全生产禁令 · PROHIBICIONES</div>
+              <div style="font-size:11px;color:#333;line-height:1.9">
+                🚫 Violar procedimientos operativos<br>
+                🚫 Aprobar PTW sin inspección in situ<br>
+                🚫 Ordenar trabajos bajo riesgo<br>
+                🚫 Trabajar sin calificación adecuada<br>
+                🚫 Ejecutar cambios fuera del MOC
+              </div>
+            </div>
+            <div style="background:#F0FFF4;border:1px solid #90EE90;border-radius:4px;padding:12px">
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:#00843D;margin-bottom:8px;text-transform:uppercase">保命条款 · REGLAS PARA SALVAR VIDAS</div>
+              <div style="font-size:11px;color:#333;line-height:1.9">
+                ✅ Verificar seguridad en trabajos en caliente<br>
+                ✅ Arnés correcto en altura<br>
+                ✅ Monitoreo de gas en espacio confinado<br>
+                ✅ SCBA en emergencias con H₂S<br>
+                ✅ Nadie bajo cargas suspendidas — nunca
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">💡 Caso Práctico</div>
+      <div class="case-box">
+        <div class="case-lbl">SCENARIO — LIDERAZGO VISIBLE</div>
+        <div class="case-q">El Toolpusher observa a un Roughneck trabajando sin guantes durante una conexión de tubería. El Roughneck dice "me los olvidé, es solo un momento". ¿Qué debe hacer el Toolpusher?</div>
+        <div class="q-opts" id="qo_m1">
+          <button class="q-btn" onclick="qa('m1',this,false)">A) Ignorarlo porque es una conexión rápida.</button>
+          <button class="q-btn" onclick="qa('m1',this,false)">B) Anotarlo para discutirlo en la próxima reunión semanal.</button>
+          <button class="q-btn" onclick="qa('m1',this,true)">C) Detener la conexión, exigir el EPP y documentar el acto inseguro.</button>
+          <button class="q-btn" onclick="qa('m1',this,false)">D) Advertirle verbalmente sin detener la operación.</button>
+        </div>
+        <div id="fb_m1" class="fb-box"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-reg')">← REGISTRO</button>
+    <button class="nav-next" onclick="next('pg-m2')">MÓDULO 2 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MOD 2 ═══════════════════════ -->
+<div id="pg-m2" class="page">
+  <div class="mod-hero mh2">
+    <div class="mod-meta"><span class="mod-num">02</span><span class="mod-tag">GESTIÓN</span></div>
+    <div class="mod-title">CICLO PHVA EN HSE</div>
+    <div class="mod-sub">Planificar · Hacer · Verificar · Actuar · KPIs</div>
+    <div class="mod-dur">⏱ 40 MIN · MÓDULO 2 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div class="blk">
+      <div class="blk-title">🔄 El Ciclo PHVA</div>
+      <p style="font-size:14px;color:#555;margin-bottom:16px;line-height:1.7">El ciclo PHVA es el motor de mejora continua del Sistema de Gestión HSE de SINOPEC. Garantiza que los riesgos sean gestionados sistemáticamente y que el desempeño HSE mejore cada año.</p>
+      <div class="phva-grid">
+        <div class="phva-c phva-p"><div class="phva-ltr">P</div><h4>🔵 PLANIFICAR</h4><ul><li>Identificar peligros y evaluar riesgos (JHA/JSA)</li><li>Establecer objetivos y metas HSE anuales</li><li>Desarrollar programas de capacitación</li><li>Planificar respuesta a emergencias</li><li>Análisis de contexto y partes interesadas</li></ul></div>
+        <div class="phva-c phva-h"><div class="phva-ltr">H</div><h4>🟢 HACER</h4><ul><li>Ejecutar permisos de trabajo (PTW)</li><li>Implementar controles operacionales</li><li>Capacitar y certificar al personal</li><li>Aplicar Life Saving Rules en campo</li><li>Registrar observaciones preventivas</li></ul></div>
+        <div class="phva-c phva-v"><div class="phva-ltr">V</div><h4>🟠 VERIFICAR</h4><ul><li>Monitorear KPIs: TRIR, LTI, Near Miss</li><li>Auditorías internas y externas HSE</li><li>Investigación de incidentes (RCA)</li><li>Inspecciones sistemáticas de campo</li><li>Revisión de cumplimiento legal</li></ul></div>
+        <div class="phva-c phva-a"><div class="phva-ltr">A</div><h4>🔴 ACTUAR</h4><ul><li>Implementar acciones correctivas (CAPA)</li><li>Revisar y actualizar procedimientos</li><li>Compartir lecciones aprendidas</li><li>Revisión gerencial del sistema HSE</li><li>Mejorar metas para el siguiente ciclo</li></ul></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">📊 Indicadores HSE Clave (KPIs)</div>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num" style="background:var(--red);font-size:11px">LTI</div><div><strong>Lost Time Injury</strong><p>Lesión que resulta en ausencia laboral. Meta SINOPEC: LTI = 0.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--orange);font-size:10px">TRIR</div><div><strong>Total Recordable Rate</strong><p>Tasa de accidentes por millón de horas. Benchmark: &lt;0.5.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--green);font-size:11px">NM</div><div><strong>Near Miss</strong><p>Evento sin lesión pero con potencial. Alta frecuencia = sistema activo.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--blue);font-size:10px">OBS</div><div><strong>Observaciones Preventivas</strong><p>Meta: ≥1 tarjeta STOP por trabajador por día.</p></div></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">💡 Caso Práctico</div>
+      <div class="case-box">
+        <div class="case-lbl">SCENARIO — CICLO PHVA</div>
+        <div class="case-q">Durante una auditoría se detecta que en el Rig 156 las inspecciones preoperacionales de grúas no se completaban correctamente. ¿A qué fase del ciclo PHVA corresponde esta detección y cuál es el siguiente paso?</div>
+        <div class="q-opts" id="qo_m2">
+          <button class="q-btn" onclick="qa('m2',this,false)">A) PLANIFICAR — actualizar el formato de inspección.</button>
+          <button class="q-btn" onclick="qa('m2',this,false)">B) HACER — implementar el procedimiento con supervisión directa.</button>
+          <button class="q-btn" onclick="qa('m2',this,true)">C) VERIFICAR — la auditoría detectó la desviación; el siguiente paso es ACTUAR con una CAPA.</button>
+          <button class="q-btn" onclick="qa('m2',this,false)">D) ACTUAR — reemplazar al operador de grúa por incumplimiento.</button>
+        </div>
+        <div id="fb_m2" class="fb-box"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m1')">← MOD. 1</button>
+    <button class="nav-next" onclick="next('pg-m3')">MÓDULO 3 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MOD 3 — POLÍTICAS ═══════════════════════ -->
+<div id="pg-m3" class="page">
+  <div class="mod-hero mh3">
+    <div class="mod-meta"><span class="mod-num">03</span><span class="mod-tag">POLÍTICAS</span></div>
+    <div class="mod-title">POLÍTICAS CORPORATIVAS HSE</div>
+    <div class="mod-sub">7 Políticas Oficiales · Documentos Originales SINOPEC Ecuador</div>
+    <div class="mod-dur">⏱ 50 MIN · MÓDULO 3 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <p style="font-size:14px;color:#555;margin-bottom:20px;line-height:1.7">
+      Las políticas HSE son documentos corporativos de <strong>cumplimiento obligatorio</strong> para todos los trabajadores, 
+      contratistas y terceros de SINOPEC Ecuador. Toque cada política para ver sus puntos clave 
+      y abrir el documento oficial desde Google Drive.
+    </p>
+    
+    <div class="pol-item">
+      <div class="pol-hd" onclick="togglePol(this)">
+        <span class="pol-icon">🦺</span>
+        <span class="pol-name">POLÍTICA DE SEGURIDAD Y SALUD OCUPACIONAL — SIP-ECU26-IOM-010</span>
+        <span class="pol-arr">▼</span>
+      </div>
+      <div class="pol-body">
+        <p class="pol-desc">La Salud y Seguridad Ocupacional constituyen uno de los pilares y valores principales de todos los departamentos de SINOPEC Ecuador. Aplica a todos los trabajadores, contratistas y terceros.</p>
+        <ul class="pol-points"><li><strong>LEGISLACIÓN:</strong> Cumplir con la legislación ecuatoriana vigente con relación a la Seguridad y Salud en el Trabajo.</li><li><strong>GESTIÓN DE RIESGOS:</strong> Implementar metodologías de reducción de riesgos laborales y enfermedades ocupacionales para prevenir accidentes.</li><li><strong>CAPACITACIÓN:</strong> Desarrollar, promover e implantar programas de capacitación en Seguridad Industrial y Salud Ocupacional.</li><li><strong>MEJORA CONTINUA:</strong> Impulsar el mejoramiento continuo mediante revisión periódica de programas, planes y procedimientos.</li><li><strong>ASIGNACIÓN DE RECURSOS:</strong> Garantizar recursos económicos, técnicos y materiales para el desarrollo y fortalecimiento de SST.</li><li><strong>COMPROMISO Y PARTICIPACIÓN:</strong> Requisito indispensable de contratación: asumir y participar activamente de esta política.</li><li><strong>COMPROMISO DE CONSULTA:</strong> SINOPEC promueve la participación a través del Comité Paritario como canal de comunicación efectivo.</li></ul>
+        <a href="https://drive.google.com/file/d/1zHr0FbTcHfsG7KpTvifNxeRCFjmeygLP/view?usp=sharing" target="_blank" class="pol-doc-btn" onclick="event.stopPropagation()">
+          📄 ABRIR DOCUMENTO OFICIAL →
+        </a>
+      </div>
+    </div>
+    <div class="pol-item">
+      <div class="pol-hd" onclick="togglePol(this)">
+        <span class="pol-icon">🌿</span>
+        <span class="pol-name">POLÍTICA DE PRESERVACIÓN Y CUIDADO AMBIENTAL — SIP-ECU26-IOM-015</span>
+        <span class="pol-arr">▼</span>
+      </div>
+      <div class="pol-body">
+        <p class="pol-desc">El cuidado del ambiente constituye uno de los valores básicos de todos los departamentos de SINOPEC, promoviendo la adhesión y cumplimiento de esta política en todas las operaciones.</p>
+        <ul class="pol-points"><li><strong>LEGISLACIÓN:</strong> Cumplir con la legislación ecuatoriana vigente con relación a prácticas seguras encaminadas al cuidado y preservación del ambiente.</li><li><strong>GESTIÓN DE RIESGOS AMBIENTALES:</strong> Implementar metodologías de reducción de riesgos e impactos ambientales para prevenir daños al ambiente, trabajadores y comunidades vecinas.</li><li><strong>CAPACITACIÓN:</strong> Desarrollar e implantar programas de capacitación ambiental para el uso eficiente de energía y recursos naturales.</li><li><strong>MEJORA CONTINUA:</strong> Impulsar el mejoramiento continuo para proteger el Ambiente mediante revisión periódica de programas, planes y procedimientos.</li><li><strong>ASIGNACIÓN DE RECURSOS:</strong> Garantizar recursos económicos, técnicos y materiales para la preservación y cuidado al ambiente.</li><li><strong>COMPROMISO Y PARTICIPACIÓN:</strong> Requisito indispensable de contratación: asumir y participar activamente de la política ambiental.</li></ul>
+        <a href="https://drive.google.com/file/d/1nirtrtKFvSMlFZfwp3swtFZVrF2I9iy4/view?usp=sharing" target="_blank" class="pol-doc-btn" onclick="event.stopPropagation()">
+          📄 ABRIR DOCUMENTO OFICIAL →
+        </a>
+      </div>
+    </div>
+    <div class="pol-item">
+      <div class="pol-hd" onclick="togglePol(this)">
+        <span class="pol-icon">🚫</span>
+        <span class="pol-name">POLÍTICA DE ALCOHOL, DROGAS Y TABAQUISMO — SIP-ECU26-IOM-012</span>
+        <span class="pol-arr">▼</span>
+      </div>
+      <div class="pol-body">
+        <p class="pol-desc"><strong>CERO TOLERANCIA.</strong> La posesión, distribución, venta o consumo de alcohol o drogas ilícitas dentro de cualquier locación SINOPEC es causa de separación inmediata de la empresa.</p>
+        <ul class="pol-points"><li>Prohibido consumir alcohol o drogas durante la jornada laboral, ya sea dentro o fuera de las locaciones donde SINOPEC presta servicios.</li><li><strong>RESTRICCIÓN 48 HORAS:</strong> Los trabajadores en días de descanso no deben consumir bebidas alcohólicas por lo menos 48 horas previo al ingreso a su jornada.</li><li>Las personas que fuman deben hacerlo solo en los sitios destinados para fumadores y cuando no interfiera con sus labores.</li><li><strong>PRUEBAS Y REQUISAS:</strong> El personal HSE y Seguridad Física realizará pruebas de alcoholemia y requisas de manera programada en cualquier momento.</li><li>Persona con medicamentos prescritos debe consultar primero al médico; el médico determinará si puede desempeñar sus funciones.</li><li><strong>COMPROMISO Y PARTICIPACIÓN:</strong> Es requisito indispensable para todos los trabajadores, contratistas y terceros asumir y participar activamente de esta política.</li></ul>
+        <a href="https://drive.google.com/file/d/1GMbRht8greegaQfY8NjxlWML77TfoeKG/view?usp=sharing" target="_blank" class="pol-doc-btn" onclick="event.stopPropagation()">
+          📄 ABRIR DOCUMENTO OFICIAL →
+        </a>
+      </div>
+    </div>
+    <div class="pol-item">
+      <div class="pol-hd" onclick="togglePol(this)">
+        <span class="pol-icon">🚗</span>
+        <span class="pol-name">POLÍTICA DE CONDUCCIÓN SEGURA — SIP-ECU26-IOM-011</span>
+        <span class="pol-arr">▼</span>
+      </div>
+      <div class="pol-body">
+        <p class="pol-desc">La conducción de vehículos de manera segura es parte importante de las actividades de SINOPEC en el traslado de material o personal. Esta política aplica a conductores propios y contratados.</p>
+        <ul class="pol-points"><li><strong>LEGISLACIÓN:</strong> Cumplir con la legislación ecuatoriana con relación a Leyes y regulaciones de transporte y tránsito.</li><li><strong>CAPACITACIÓN:</strong> Únicamente las personas capacitadas en manejo defensivo están autorizadas a conducir vehículos de SINOPEC.</li><li><strong>GERENCIA DE VIAJES:</strong> Todos los vehículos que salen o ingresan a locaciones deben aplicar obligatoriamente el Sistema de Gerenciamiento de Viajes.</li><li><strong>CINTURÓN DE SEGURIDAD:</strong> Obligatorio para todos los ocupantes en todos los puestos, todo el tiempo, sin excepción.</li><li><strong>ALCOHOL Y SUSTANCIAS:</strong> Totalmente PROHIBIDO conducir bajo la influencia de alcohol o sustancias.</li><li><strong>CELULARES Y RADIOS:</strong> Prohibido su uso mientras se conduce. Debe estacionar el vehículo antes de usar el celular o radio.</li><li><strong>VELOCIDADES:</strong> 40 km/h en accesos · 60 km/h en vías primarias · 50 km/h en vías secundarias.</li><li><strong>LÍMITES:</strong> Máximo 2 horas continuas — pausa obligatoria de 15 min. No más de 8 horas de conducción por día.</li></ul>
+        <a href="https://drive.google.com/file/d/1J4XD7yrD7GXHfSfuBFnb5hzoTYSHMCs7/view?usp=sharing" target="_blank" class="pol-doc-btn" onclick="event.stopPropagation()">
+          📄 ABRIR DOCUMENTO OFICIAL →
+        </a>
+      </div>
+    </div>
+    <div class="pol-item">
+      <div class="pol-hd" onclick="togglePol(this)">
+        <span class="pol-icon">🤝</span>
+        <span class="pol-name">POLÍTICA INTERNA DE RESPONSABILIDAD SOCIAL — SIP-ECU26-IOM-014</span>
+        <span class="pol-arr">▼</span>
+      </div>
+      <div class="pol-body">
+        <p class="pol-desc">SINOPEC busca contribuir de forma directa con el progreso y bienestar de trabajadores, sus familias y las comunidades vecinas, contraria a todo tipo de discriminación.</p>
+        <ul class="pol-points"><li><strong>Respeto a los derechos humanos</strong> de todas las personas en las zonas de influencia de SINOPEC.</li><li><strong>Participación y diálogo social</strong> con comunidades y grupos de interés de manera activa y transparente.</li><li><strong>Corresponsabilidad</strong> entre empresa, trabajadores y comunidades en el desarrollo sostenible.</li><li><strong>Bien común</strong> como objetivo principal de las acciones sociales de SINOPEC Ecuador.</li><li><strong>Interculturalidad:</strong> Respeto y tolerancia a la diversidad — contra toda discriminación por nacionalidad, edad, raza, religión u orientación sexual.</li><li><strong>Transparencia</strong> en todas las comunicaciones con comunidades, autoridades y partes interesadas.</li><li><strong>Equidad:</strong> Igualdad de oportunidades y prohibición de toda forma de discriminación.</li></ul>
+        <a href="https://drive.google.com/file/d/1tWiC1opp0d2Ku2wPujsBB_DEVMSxa9gj/view?usp=sharing" target="_blank" class="pol-doc-btn" onclick="event.stopPropagation()">
+          📄 ABRIR DOCUMENTO OFICIAL →
+        </a>
+      </div>
+    </div>
+    <div class="pol-item">
+      <div class="pol-hd" onclick="togglePol(this)">
+        <span class="pol-icon">🎫</span>
+        <span class="pol-name">POLÍTICA DE OBSERVACIÓN PREVENTIVA — SIP-ECU26-IOM-013</span>
+        <span class="pol-arr">▼</span>
+      </div>
+      <div class="pol-body">
+        <p class="pol-desc">Con el fin de fortalecer la Política de SST y reducir eventos no deseados, SINOPEC establece el Programa de Observación Preventiva para todos los taladros y proyectos de Ecuador.</p>
+        <ul class="pol-points"><li><strong>META MÍNIMA: 14 tarjetas STOP por trabajador por jornada,</strong> incluyendo al personal chino del taladro.</li><li>Trabajador con CERO tarjetas en la jornada recibirá una <strong>penalización</strong> conforme al Reglamento Interno.</li><li>Taladro con menos de 100 tarjetas en un mes pierde el agasajo por días acumulativos sin eventos.</li><li>Trabajador con menos de 14 tarjetas por jornada no participa en el premio de la mejor tarjeta del mes.</li><li>Supervisor HSE y Toolpusher recogerán las tarjetas antes de la reunión preoperativa diaria.</li><li>Supervisor HSE publicará mensualmente en carteleras el número de tarjetas generadas por cada trabajador.</li><li><strong>PREMIO A LA MEJOR TARJETA:</strong> Evaluada por Rig Manager, Toolpusher y Supervisor HSE. En bienes o servicios, no en efectivo.</li><li><strong>DÍAS SIN ACCIDENTES:</strong> Taladro con 1 año sin LTI/RWC recibe celebración especial y regalo para cada trabajador.</li><li><em>"Cada observación realizada es un accidente evitado."</em></li></ul>
+        <a href="https://drive.google.com/file/d/165Zgt2r9zeMsjPV7t87xobdCl9ffjN1o/view?usp=sharing" target="_blank" class="pol-doc-btn" onclick="event.stopPropagation()">
+          📄 ABRIR DOCUMENTO OFICIAL →
+        </a>
+      </div>
+    </div>
+    <div class="pol-item">
+      <div class="pol-hd" onclick="togglePol(this)">
+        <span class="pol-icon">🏢</span>
+        <span class="pol-name">POLÍTICA DE COMPORTAMIENTO Y USO DE ÁREAS DESIGNADAS — SIP-HR-PLC-07</span>
+        <span class="pol-arr">▼</span>
+      </div>
+      <div class="pol-body">
+        <p class="pol-desc">Objetivo: Mantener excelencia en el ambiente laboral. Aplica obligatoriamente a todos los colaboradores que laboran y visitan las áreas laborales y de residencia designadas por SINOPEC Ecuador.</p>
+        <ul class="pol-points"><li>Las relaciones laborales deben regirse por cortesía, respeto, lealtad, confianza y tolerancia.</li><li>Todos los espacios e instalaciones deben usarse únicamente para los fines a que han sido destinados.</li><li>Mantener limpio y ordenado el sitio de trabajo cumpliendo con las medidas de higiene y cuidado personal.</li><li><strong>ACCESO:</strong> Nuevos colaboradores notificarse al Coordinador logístico con al menos 24 horas de anticipación.</li><li><strong>PROHIBICIONES:</strong> Agredir a compañeros · Salir del hotel designado después de las 18:30 sin autorización · Portar armas · Fumar en lugares prohibidos · Ingresar bebidas alcohólicas al hotel.</li><li>Prohibido colocar propaganda de carácter religioso, político o comercial en el interior de las instalaciones.</li><li>Todo evento en áreas designadas debe contar con autorización del jefe inmediato y Supervisor HSE.</li><li>Incumplimiento: acciones disciplinarias. La compañía puede modificar o descontinuar esta política cuando lo considere necesario.</li></ul>
+        <a href="https://drive.google.com/file/d/1PkEVgdRqChn6G19BVisbXNH5VTNNaYO2/view?usp=sharing" target="_blank" class="pol-doc-btn" onclick="event.stopPropagation()">
+          📄 ABRIR DOCUMENTO OFICIAL →
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m2')">← MOD. 2</button>
+    <button class="nav-next" onclick="next('pg-m4')">MÓDULO 4 →</button>
+  </div>
+</div>
+
+<div id="pg-m4" class="page">
+  <div class="mod-hero mh4">
+    <div class="mod-meta"><span class="mod-num">04</span><span class="mod-tag">CONDUCTA</span></div>
+    <div class="mod-title">COMPORTAMIENTO Y DISCIPLINA</div>
+    <div class="mod-sub">Conductas Esperadas · Prohibidas · Documentos</div>
+    <div class="mod-dur">⏱ 40 MIN · MÓDULO 4 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div class="blk">
+      <div class="blk-title">✅ Conductas Esperadas</div>
+      <div class="cond-grid">
+        <div class="cond-c"><div class="ci">🤝</div><h4>RESPETO</h4><p>Trato digno hacia compañeros, supervisores y comunidades sin distinción de origen o cargo.</p></div>
+        <div class="cond-c"><div class="ci">💼</div><h4>PROFESIONALISMO</h4><p>Puntualidad, uniforme correcto y condiciones físicas aptas para trabajar en cada turno.</p></div>
+        <div class="cond-c"><div class="ci">👥</div><h4>TRABAJO EN EQUIPO</h4><p>Apoyar a compañeros, compartir conocimientos y contribuir al éxito colectivo.</p></div>
+        <div class="cond-c"><div class="ci">🎯</div><h4>HONESTIDAD</h4><p>Reportar la realidad, incluidos los propios errores. No ocultar incidentes ni condiciones inseguras.</p></div>
+        <div class="cond-c"><div class="ci">📢</div><h4>COMUNICACIÓN</h4><p>Preguntar si algo no está claro. Confirmar instrucciones. Participar en las charlas TBT diarias.</p></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">🚫 Conductas No Permitidas</div>
+      <div class="cond-grid">
+        <div class="cond-c bad"><div class="ci">⛔</div><h4>ACOSO</h4><p>Cualquier forma de acoso sexual, moral o laboral: terminación inmediata.</p></div>
+        <div class="cond-c bad"><div class="ci">⛔</div><h4>DISCRIMINACIÓN</h4><p>Tratos diferenciados por género, etnia, religión o condición social.</p></div>
+        <div class="cond-c bad"><div class="ci">⛔</div><h4>VIOLENCIA</h4><p>Peleas o agresiones de cualquier tipo: retiro inmediato y acción legal.</p></div>
+        <div class="cond-c bad"><div class="ci">⛔</div><h4>JUEGOS DE AZAR</h4><p>Apuestas que generan deudas, conflictos y distracciones en el campo.</p></div>
+        <div class="cond-c bad"><div class="ci">⛔</div><h4>DIFUSIÓN SENSIBLE</h4><p>Publicar en redes sociales datos operacionales sin autorización de Gerencia.</p></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">📄 Documento: Política de Comportamiento</div>
+      <div style="background:#F5F5F5;border-radius:var(--radius);padding:20px;display:flex;align-items:center;gap:16px;border:1.5px solid #DDD">
+        <div style="font-size:40px">📄</div>
+        <div style="flex:1"><div style="font-family:'Oswald',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Política SIP-HR-PLC-07</div><div style="font-size:12px;color:#888">Comportamiento y Uso de Áreas — SINOPEC Ecuador</div></div>
+        <a href="https://drive.google.com/file/d/1PkEVgdRqChn6G19BVisbXNH5VTNNaYO2/view?usp=sharing" target="_blank" class="pol-doc-btn">ABRIR →</a>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">💡 Caso Práctico</div>
+      <div class="case-box">
+        <div class="case-lbl">SCENARIO — DISCIPLINA OPERACIONAL</div>
+        <div class="case-q">En el comedor del campamento, dos trabajadores discuten acaloradamente y la situación escala a empujones. Usted es testigo. ¿Cuál es la acción correcta según las políticas de SINOPEC?</div>
+        <div class="q-opts" id="qo_m4">
+          <button class="q-btn" onclick="qa('m4',this,false)">A) No intervenir — es un asunto personal entre ellos.</button>
+          <button class="q-btn" onclick="qa('m4',this,false)">B) Grabar el incidente y enviarlo al grupo de WhatsApp del taladro como evidencia.</button>
+          <button class="q-btn" onclick="qa('m4',this,true)">C) Intentar calmar verbalmente, notificar inmediatamente al supervisor o HSE y reportar el incidente formalmente.</button>
+          <button class="q-btn" onclick="qa('m4',this,false)">D) Esperar a que termine y mencionar informalmente al supervisor lo que vio.</button>
+        </div>
+        <div id="fb_m4" class="fb-box"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m3')">← MOD. 3</button>
+    <button class="nav-next" onclick="next('pg-m5')">MÓDULO 5 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MOD 5 — REGLAMENTO ═══════════════════════ -->
+<div id="pg-m5" class="page">
+  <div class="mod-hero mh5">
+    <div class="mod-meta"><span class="mod-num">05</span><span class="mod-tag">REGLAMENTO</span></div>
+    <div class="mod-title">REGLAMENTO INTERNO DE TRABAJO</div>
+    <div class="mod-sub">Obligaciones · Prohibiciones · Régimen Disciplinario · Campaña "Tres Violaciones"</div>
+    <div class="mod-dur">⏱ 50 MIN · MÓDULO 5 DE 10</div>
+  </div>
+  <div class="mod-body">
+
+    <!-- BLOQUE 1: OBLIGACIONES -->
+    <div class="blk">
+      <div class="blk-title">📋 Obligaciones del Trabajador</div>
+      <p style="font-size:14px;color:#555;margin-bottom:16px;line-height:1.7">El Reglamento Interno establece las obligaciones mínimas que todo trabajador, contratista y tercero debe cumplir en instalaciones SINOPEC Ecuador para garantizar un entorno laboral íntegro y productivo.</p>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num">►</div><div><strong>PUNTUALIDAD Y ASISTENCIA</strong><p>Presentarse puntualmente a la jornada de trabajo en el horario establecido. Reportar ausencias con la debida anticipación y justificación.</p></div></div>
+        <div class="el-item"><div class="el-num">►</div><div><strong>SOBRIEDAD TOTAL</strong><p>Presentarse y permanecer en el trabajo libre de alcohol, drogas o sustancias psicotrópicas. Restricción de 48 horas previas al ingreso para personal en días de descanso.</p></div></div>
+        <div class="el-item"><div class="el-num">►</div><div><strong>USO CORRECTO DE UNIFORME Y EPP</strong><p>Portar el uniforme limpio e identificado y el EPP completo en todo momento en áreas operativas. El EPP deteriorado debe reportarse de inmediato.</p></div></div>
+        <div class="el-item"><div class="el-num">►</div><div><strong>PROTECCIÓN DE ACTIVOS</strong><p>Cuidar y usar correctamente los equipos, herramientas e instalaciones confiados para el trabajo. No utilizar bienes, equipos o el nombre de la empresa para lucro personal.</p></div></div>
+        <div class="el-item"><div class="el-num">►</div><div><strong>CONFIDENCIALIDAD</strong><p>No divulgar información técnica, operacional o financiera de SINOPEC a terceros no autorizados. Prohibido publicar información sensible en redes sociales.</p></div></div>
+        <div class="el-item"><div class="el-num">►</div><div><strong>REPORTE INMEDIATO DE INCIDENTES</strong><p>Reportar inmediatamente cualquier accidente, incidente, cuasi-accidente o condición insegura. No omitir reportes de herramientas defectuosas o averías.</p></div></div>
+        <div class="el-item"><div class="el-num">►</div><div><strong>CUMPLIMIENTO DE INSTRUCCIONES</strong><p>Seguir las instrucciones legítimas de los supervisores. No insubordinarse ni suspender labores sin permiso autorizado.</p></div></div>
+        <div class="el-item"><div class="el-num">►</div><div><strong>CUIDADO DE INSTALACIONES</strong><p>Mantener el orden y la limpieza en el puesto de trabajo. No dejar equipos eléctricos conectados al abandonar las instalaciones.</p></div></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2: CAMPAÑA TRES VIOLACIONES -->
+    <div class="blk">
+      <div class="blk-title">⚠️ Campaña de Seguridad — "Tres Violaciones"</div>
+      <p style="font-size:14px;color:#555;margin-bottom:16px;line-height:1.7">SINOPEC Ecuador implementa la <strong>Campaña contra las "Tres Violaciones"</strong>, que representan los patrones de comportamiento que más frecuentemente originan accidentes, incidentes y eventos de seguridad.</p>
+      <div class="el-grid">
+        <div class="el-item" style="border-left:4px solid #CC0000;background:#FFF8F8">
+          <div class="el-num" style="background:#CC0000">V1</div>
+          <div>
+            <strong style="color:#CC0000">VIOLACIÓN DE OPERACIÓN</strong>
+            <p style="margin-top:4px;font-size:12px;color:#555;font-style:italic">"No seguir procedimientos y protocolos para realizar tareas de forma segura y eficiente."</p>
+            <ul style="padding-left:14px;margin-top:8px;font-size:12px;color:#333">
+              <li>Usar herramientas de forma insegura</li>
+              <li>Ignorar los procedimientos de operación</li>
+              <li>Omitir las medidas de seguridad</li>
+              <li>No usar el EPP requerido</li>
+            </ul>
+          </div>
+        </div>
+        <div class="el-item" style="border-left:4px solid #E87722;background:#FFF8F0">
+          <div class="el-num" style="background:#E87722">V2</div>
+          <div>
+            <strong style="color:#E87722">VIOLACIÓN DE MANDO</strong>
+            <p style="margin-top:4px;font-size:12px;color:#555;font-style:italic">"No ejercer ni hacer respetar la autoridad para garantizar el cumplimiento de las normas de seguridad."</p>
+            <ul style="padding-left:14px;margin-top:8px;font-size:12px;color:#333">
+              <li>Negarse a seguir instrucciones legítimas</li>
+              <li>Favoritismo al ignorar la mala conducta de ciertos empleados</li>
+              <li>Tomar decisiones que no se ajustan a las políticas obligatorias</li>
+              <li>Continuar una acción insegura después de haber recibido instrucción previa</li>
+            </ul>
+          </div>
+        </div>
+        <div class="el-item" style="border-left:4px solid #003087;background:#F0F4FF;grid-column:1/-1">
+          <div class="el-num" style="background:#003087">V3</div>
+          <div>
+            <strong style="color:#003087">VIOLACIÓN DE DISCIPLINA LABORAL</strong>
+            <p style="margin-top:4px;font-size:12px;color:#555;font-style:italic">"No respetar las normas internas, horarios y conducta profesional."</p>
+            <ul style="padding-left:14px;margin-top:8px;font-size:12px;color:#333;column-count:2;column-gap:20px">
+              <li>Llegar tarde o ausentarse sin justificación</li>
+              <li>Usar el horario laboral para asuntos personales</li>
+              <li>Falsificar registros de asistencia</li>
+              <li>No asistir sin justificación a reuniones de seguridad, instrucción técnica o simulacros</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 3: 10 VIOLACIONES MÁS COMUNES -->
+    <div class="blk">
+      <div class="blk-title">🔍 Las 10 Violaciones Más Comunes en Operaciones SINOPEC</div>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num" style="background:#CC0000">1</div><div><strong>LÍNEA DE FUEGO</strong><p>Posicionarse en la trayectoria de fuerzas liberadas, cargas suspendidas o fluidos a presión.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">2</div><div><strong>JSA INCOMPLETO</strong><p>Realizar trabajos sin Análisis de Seguridad del Trabajo (JSA) debidamente completado y firmado.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">3</div><div><strong>MONTACARGAS</strong><p>Operar montacargas a exceso de velocidad o sin zonas de advertencia delimitadas.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">4</div><div><strong>EPP INCOMPLETO</strong><p>No usar el Equipo de Protección Personal adecuado para la tarea (casco, arnés, guantes, gafas, protectores auditivos).</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">5</div><div><strong>HERRAMIENTAS Y EQUIPOS</strong><p>Usar herramientas y equipos defectuosos, no inspeccionados o inadecuados para la tarea.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">6</div><div><strong>SEÑALÉTICA INADECUADA</strong><p>Ausencia o deficiencia en la señalización de áreas de peligro, zonas de exclusión o riesgos específicos.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">7</div><div><strong>PERSONAL SIN ENTRENAMIENTO</strong><p>Personal no capacitado operando equipos o realizando tareas que requieren certificación específica.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">8</div><div><strong>AUTORIDAD PARA DETENER EL TRABAJO</strong><p>No ejercer el Stop Work Authority ante condiciones inseguras evidentes por temor a represalias o presión operacional.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">9</div><div><strong>SUPERVISIÓN INADECUADA</strong><p>Falta de supervisión activa durante operaciones críticas o trabajos de alto riesgo.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#CC0000">10</div><div><strong>COMUNICACIÓN DEFICIENTE</strong><p>Fallas en la comunicación durante transferencias de turno, cambios operacionales o ejecución de permisos de trabajo.</p></div></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 4: CONDICIONES Y COMPORTAMIENTOS INSEGUROS -->
+    <div class="blk">
+      <div class="blk-title">🚨 Condiciones Inseguras — Identificación en Campo</div>
+      <p style="font-size:13px;color:#555;margin-bottom:14px">Las condiciones inseguras son situaciones físicas del ambiente de trabajo que representan un riesgo potencial. <strong>Todo trabajador debe identificarlas y reportarlas inmediatamente.</strong></p>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI1</div><div><strong>Cubiertas protectoras faltantes</strong><p>Faltan cubiertas en piezas giratorias o cortantes de la maquinaria.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI2</div><div><strong>Botellas de gas inseguras</strong><p>Botellas de gas no almacenadas de forma segura o sin dispositivos antivuelco.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI3</div><div><strong>Aislamiento eléctrico dañado</strong><p>Herramientas eléctricas con aislamiento deteriorado y riesgo de descarga eléctrica.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI4</div><div><strong>Derrames no limpiados</strong><p>Derrames de aceite o acumulación de agua en el suelo sin ser limpiados oportunamente.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI5</div><div><strong>Ganchos y cables desgastados</strong><p>Eslingas, ganchos o cables desgastados en equipos de elevación no sustituidos.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI6</div><div><strong>Aberturas sin protección</strong><p>Bordes abiertos o aberturas en el suelo sin barandillas o cubiertas (pozos descubiertos).</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI7</div><div><strong>Cableado mal instalado</strong><p>Cableado provisional mal instalado o sin protección aislante adecuada.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#333;font-size:11px">CI8</div><div><strong>Materiales inflamables</strong><p>Materiales inflamables no retirados después de operaciones de soldadura o trabajo en caliente.</p></div></div>
+        <div class="el-item" style="grid-column:1/-1"><div class="el-num" style="background:#333;font-size:11px">CI9</div><div><strong>Materiales apilados en exceso</strong><p>Materiales apilados en exceso sin medidas antivuelco o de estabilización adecuadas en el área de almacenamiento.</p></div></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-title">⚡ Comportamientos Inseguros — Los 7 Más Comunes</div>
+      <p style="font-size:13px;color:#555;margin-bottom:14px">Los comportamientos inseguros son acciones humanas que incrementan la probabilidad de un accidente. Son la causa directa del 88% de los accidentes según estudios de la industria.</p>
+      <div class="el-grid">
+        <div class="el-item" style="border-left:4px solid #E87722"><div class="el-num" style="background:#E87722">1</div><div><strong>MONTACARGAS A EXCESO DE VELOCIDAD</strong><p>Operar montacargas u otros equipos de manejo de materiales sin respetar zonas de advertencia.</p></div></div>
+        <div class="el-item" style="border-left:4px solid #E87722"><div class="el-num" style="background:#E87722">2</div><div><strong>IGNORAR SEÑALES DE SEGURIDAD</strong><p>Ignorar señales de advertencia y entrar imprudentemente en zonas peligrosas o restringidas.</p></div></div>
+        <div class="el-item" style="border-left:4px solid #E87722"><div class="el-num" style="background:#E87722">3</div><div><strong>TRABAJAR FATIGADO O ENFERMO</strong><p>Presentarse o continuar trabajando en estado de fatiga o enfermedad que afecte la capacidad de reacción.</p></div></div>
+        <div class="el-item" style="border-left:4px solid #E87722"><div class="el-num" style="background:#E87722">4</div><div><strong>BYPASS DE DISPOSITIVOS DE SEGURIDAD</strong><p>Retirar o puentear sin autorización dispositivos de seguridad, protecciones o sistemas de alarma.</p></div></div>
+        <div class="el-item" style="border-left:4px solid #E87722"><div class="el-num" style="background:#E87722">5</div><div><strong>USO DE CELULAR DURANTE OPERACIÓN</strong><p>Utilizar teléfonos o chatear mientras se opera equipo o se conduce, generando distracciones peligrosas.</p></div></div>
+        <div class="el-item" style="border-left:4px solid #E87722"><div class="el-num" style="background:#E87722">6</div><div><strong>SOBRECARGAR EQUIPOS</strong><p>Sobrecargar o hacer funcionar el equipo por encima de los límites de velocidad o carga seguros.</p></div></div>
+        <div class="el-item" style="border-left:4px solid #E87722;grid-column:1/-1"><div class="el-num" style="background:#E87722">7</div><div><strong>NO LLEVAR EPP ADECUADO</strong><p>Trabajar sin el equipo de protección individual adecuado para la tarea — no llevar arnés en altura, sin protección auditiva en sala de máquinas, sin gafas al usar químicos.</p></div></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 5: DEFICIENCIAS EN LA GESTIÓN -->
+    <div class="blk">
+      <div class="blk-title">🏗️ Deficiencias en la Gestión — Lo que No Debe Ocurrir</div>
+      <p style="font-size:13px;color:#555;margin-bottom:14px">Las deficiencias en la gestión son fallas sistémicas que crean las condiciones para que ocurran accidentes. Son responsabilidad de supervisores y líderes operativos.</p>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG1</div><div><strong>Químicos sin etiquetas</strong><p>Productos químicos no almacenados por separado o carentes de etiquetas de seguridad (GHS/SDS).</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG2</div><div><strong>Protección auditiva ausente</strong><p>Zonas con exceso de ruido sin protectores auditivos disponibles ni medidas de insonorización.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG3</div><div><strong>Equipos de alta temperatura</strong><p>Equipos de alta temperatura sin barreras térmicas ni señales de advertencia visibles.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG4</div><div><strong>Armarios eléctricos abiertos</strong><p>Armarios eléctricos sin cerrar o sin etiquetas de advertencia adecuadas.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG5</div><div><strong>LOTO no aplicado</strong><p>No aplicación de los procedimientos de bloqueo y etiquetado (LOTO) durante el mantenimiento de los equipos.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG6</div><div><strong>Espacios confinados sin permiso</strong><p>Trabajos en espacios confinados sin permisos de entrada ni detección previa de gases.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG7</div><div><strong>Omisión de pasos de seguridad</strong><p>Omisión de pasos de seguridad, desactivación de elementos de seguridad o manejo inadecuado de equipos.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:#1C2340;font-size:11px">DG8</div><div><strong>Personal sin certificación</strong><p>Personal no capacitado operando equipos especializados o trabajando sin las certificaciones requeridas.</p></div></div>
+        <div class="el-item" style="grid-column:1/-1"><div class="el-num" style="background:#1C2340;font-size:11px">DG9</div><div><strong>Trabajos en caliente sin supervisión</strong><p>Trabajos en caliente u operaciones en espacios confinados realizados sin permiso o sin supervisión directa del HSE.</p></div></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 6: PROHIBICIONES GENERALES -->
+    <div class="blk">
+      <div class="blk-title">🚫 Prohibiciones Generales — Conductas No Permitidas</div>
+      <div class="reg-list">
+        <div class="reg-list-item"><strong>IRRESPETO:</strong> Agredir de palabra u obra, acosar u ofender a compañeros, superiores o clientes.</div>
+        <div class="reg-list-item"><strong>INSUBORDINACIÓN:</strong> Suspender labores o abandonar el trabajo sin permiso. No seguir instrucciones legítimas del supervisor.</div>
+        <div class="reg-list-item"><strong>CONFLICTOS DE INTERÉS:</strong> Solicitar comisiones o hacer negocios particulares durante la jornada laboral.</div>
+        <div class="reg-list-item"><strong>FALSIFICACIÓN:</strong> Alterar registros de asistencia, documentos o roles de pago. Falsificar cualquier registro de seguridad.</div>
+        <div class="reg-list-item"><strong>USO INDEBIDO DE ACTIVOS:</strong> Utilizar bienes, equipos o el nombre de la empresa para lucro personal.</div>
+        <div class="reg-list-item"><strong>INFRACCIÓN A INSTALACIONES:</strong> Forzar cerraduras o ingresar en horarios no habituales sin autorización expresa.</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 7: POLÍTICA CERO TOLERANCIA -->
+    <div class="blk">
+      <div class="blk-title" style="color:var(--red)">🚨 Política de Cero Tolerancia — Prohibiciones Críticas</div>
+      <div style="background:#FFF0F0;border:2px solid var(--red);border-radius:var(--radius);padding:16px;margin-bottom:12px">
+        <p style="font-size:14px;color:#333;line-height:1.7;margin-bottom:8px"><strong>Presentarse bajo los efectos de alcohol o drogas ilegales, así como portar armas dentro de las instalaciones, está estrictamente prohibido.</strong></p>
+        <p style="font-size:14px;color:#333;line-height:1.7">Cualquier acto de discriminación, soborno, robo o agresión a la integridad de la empresa, su personal o clientes resultará en medidas disciplinarias severas e inmediatas.</p>
+      </div>
+      <div style="background:#F8F8F8;border-radius:var(--radius);padding:14px">
+        <p style="font-size:13px;font-weight:600;color:#333;margin-bottom:8px">📍 Alcance de la Política — Aplica:</p>
+        <ul style="list-style:none;padding:0;font-size:13px;color:#555">
+          <li style="padding:5px 0;border-bottom:1px solid #EEE;display:flex;gap:10px"><span style="color:var(--red)">▸</span><span>Dentro del lugar de trabajo o en instalaciones arrendadas por la Empresa</span></li>
+          <li style="padding:5px 0;border-bottom:1px solid #EEE;display:flex;gap:10px"><span style="color:var(--red)">▸</span><span>En los trayectos desde y hacia las instalaciones en desplazamientos en cumplimiento de trabajo</span></li>
+          <li style="padding:5px 0;display:flex;gap:10px"><span style="color:var(--red)">▸</span><span>Durante cualquier clase de evento no autorizado relacionado con la empresa</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BLOQUE 8: RÉGIMEN DISCIPLINARIO -->
+    <div class="blk">
+      <div class="blk-title">⚖️ Régimen Disciplinario</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#FFF8F0;border:1.5px solid #E87722;border-radius:var(--radius);padding:16px">
+          <div style="font-family:'Oswald',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#E87722;margin-bottom:8px">⚠️ Faltas Leves</div>
+          <p style="font-size:12px;color:#555;margin-bottom:10px;line-height:1.6"><em>Infracciones menores que denotan incumplimiento parcial, descuido operativo o falta de comunicación oportuna.</em></p>
+          <ul style="list-style:none;padding:0;font-size:12px;color:#333">
+            <li style="padding:5px 0;border-bottom:1px solid #EEE;display:flex;gap:8px"><span style="color:#E87722">▸</span><span>Dejar equipos eléctricos conectados al abandonar las instalaciones</span></li>
+            <li style="padding:5px 0;border-bottom:1px solid #EEE;display:flex;gap:8px"><span style="color:#E87722">▸</span><span>No informar sobre herramientas defectuosas o averías oportunamente</span></li>
+            <li style="padding:5px 0;display:flex;gap:8px"><span style="color:#E87722">▸</span><span>Crear o divulgar información errada sobre compañeros</span></li>
+          </ul>
+          <div style="background:#E87722;color:#fff;padding:8px;border-radius:4px;font-size:11px;margin-top:10px;text-align:center"><strong>Sanción: Amonestación verbal → Amonestación escrita</strong></div>
+        </div>
+        <div style="background:#FFF0F0;border:1.5px solid var(--red);border-radius:var(--radius);padding:16px">
+          <div style="font-family:'Oswald',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:8px">🚨 Faltas Graves</div>
+          <p style="font-size:12px;color:#555;margin-bottom:10px;line-height:1.6"><em>Violaciones directas al Reglamento que afectan gravemente los intereses operativos, la seguridad, la ética o la convivencia pacífica.</em></p>
+          <ul style="list-style:none;padding:0;font-size:12px;color:#333">
+            <li style="padding:4px 0;border-bottom:1px solid #FFE0E0;display:flex;gap:8px"><span style="color:var(--red)">✖</span><span>Presentarse bajo efectos del alcohol o drogas</span></li>
+            <li style="padding:4px 0;border-bottom:1px solid #FFE0E0;display:flex;gap:8px"><span style="color:var(--red)">✖</span><span>Incumplimiento de Life Saving Rules</span></li>
+            <li style="padding:4px 0;border-bottom:1px solid #FFE0E0;display:flex;gap:8px"><span style="color:var(--red)">✖</span><span>Falsificación de registros de seguridad</span></li>
+            <li style="padding:4px 0;border-bottom:1px solid #FFE0E0;display:flex;gap:8px"><span style="color:var(--red)">✖</span><span>Violaciones de Well Control / abandono del puesto</span></li>
+            <li style="padding:4px 0;display:flex;gap:8px"><span style="color:var(--red)">✖</span><span>Acoso, violencia, portar armas en instalaciones</span></li>
+          </ul>
+          <div style="background:var(--red);color:#fff;padding:8px;border-radius:4px;font-size:11px;margin-top:10px;text-align:center"><strong>Sanción: TERMINACIÓN INMEDIATA · Sin derecho a reintegro · Acción legal</strong></div>
+        </div>
+      </div>
+      <div style="background:#111;color:#fff;padding:14px;border-radius:var(--radius);margin-top:12px;font-size:13px;line-height:1.6;text-align:center">
+        <strong>📌 Mensaje de la Gerencia SINOPEC:</strong><br>
+        <em>"El cumplimiento nos protege a todos. Si tienes dudas sobre el Reglamento Interno o requieres orientación adicional, el Departamento de Recursos Humanos está para ayudarte."</em>
+      </div>
+    </div>
+
+    <!-- CASO PRÁCTICO -->
+    <div class="blk">
+      <div class="blk-title">💡 Caso Práctico — Violación del Reglamento Interno</div>
+      <div class="case-box">
+        <div class="case-lbl">SCENARIO — CAMPAÑA "TRES VIOLACIONES"</div>
+        <div class="case-q">Un Motorman lleva 3 años sin incidentes. Al regreso de vacaciones, en el control de acceso del Rig 183, su prueba de alcoholimetría arroja 0.03 g/L. Argumenta que tomó "solo un par de cervezas la noche anterior" y se siente bien para trabajar. ¿Cuál es la consecuencia según el Reglamento Interno de SINOPEC?</div>
+        <div class="q-opts" id="qo_m5">
+          <button class="q-btn" onclick="qa('m5',this,false)">A) Amonestación escrita por ser su primera infracción de este tipo, dado su historial intachable de 3 años.</button>
+          <button class="q-btn" onclick="qa('m5',this,false)">B) Suspensión de 5 días sin goce de sueldo y evaluación médica para reintegro posterior.</button>
+          <button class="q-btn" onclick="qa('m5',this,true)">C) Terminación inmediata del contrato. La política establece 0.00 g/L — tolerancia cero. La antigüedad no modifica la sanción para faltas graves.</button>
+          <button class="q-btn" onclick="qa('m5',this,false)">D) Enviarlo a descansar y permitirle reingresar al turno siguiente si la prueba da negativo.</button>
+        </div>
+        <div id="fb_m5" class="fb-box"></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m4')">← MOD. 4</button>
+    <button class="nav-next" onclick="next('pg-m6')">MÓDULO 6 →</button>
+  </div>
+</div>
+
+<div id="pg-m6" class="page">
+  <div class="mod-hero mh6">
+    <div class="mod-meta"><span class="mod-num">06</span><span class="mod-tag">PROHIBICIONES</span></div>
+    <div class="mod-title">PROHIBICIONES CORPORATIVAS</div>
+    <div class="mod-sub">Operacionales · Conductuales · Documentos Oficiales</div>
+    <div class="mod-dur">⏱ 40 MIN · MÓDULO 6 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div style="background:#3D0000;color:#fff;padding:16px;border-radius:var(--radius);text-align:center;margin-bottom:20px">
+      <div style="font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:4px;color:#FF6666;margin-bottom:4px">ESTRICTAMENTE PROHIBIDO</div>
+      <div style="font-size:12px;color:#CCC;letter-spacing:1px">Su violación implica retiro inmediato — sin excepciones</div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">⚙️ Prohibiciones de Operación y Seguridad — Perforación y Workover</div>
+      <div class="prohib-list">
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>SIN CERTIFICACIÓN</h4><p>Prohibido realizar trabajos eléctricos, en altura o soldadura sin la formación y certificación correspondiente. Empleados de puestos inferiores no pueden realizar tareas de puestos superiores sin autorización del Rig Manager.</p></div></div>
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>CAMBIOS NO AUTORIZADOS (MOC)</h4><p>Prohibido realizar cambios sin autorización o en violación de los procedimientos establecidos del MOC. Prohibido modificar parámetros de perforación sin supervisión ni autorización del Company Man.</p></div></div>
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>TRABAJOS ESPECIALES SIN APROBACIÓN</h4><p>Trabajos en caliente, altura, espacios confinados, izaje y electricidad temporal requieren aprobación del Rig Manager y Company Man. Prohibido encender el mechero sin autorización de Company Man, Rig Manager y Toolpusher.</p></div></div>
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>WELL CONTROL Y MONITOREO DE POZO</h4><p>Prohibido infringir normas de control de pozo o abandonar el puesto sin autorización. Solo Rig Manager, mecánico autorizado, Toolpusher, supervisor y perforador pueden operar en sitio.</p></div></div>
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>EQUIPOS ENERGIZADOS — LOTO</h4><p>Prohibido trabajar en equipos en funcionamiento sin aislar la fuente y colocar señalización con llave (LOTO). Prohibido el acceso a áreas de alta tensión (VFD/SCR/MCC) a personas no autorizadas.</p></div></div>
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>DISPOSITIVOS DE SEGURIDAD</h4><p>Prohibido desmontar equipos de control o desactivar protecciones (Crown Saver). El sistema Anticolisión debe permanecer siempre activo.</p></div></div>
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>IZAJE Y ALTURA</h4><p>Prohibido izar tuberías de más de 2 metros en un solo punto. Personal debe mantenerse fuera del radio de acción. Prohibido subir/bajar del torre sin dispositivos anticaídas.</p></div></div>
+        <div class="prohib-item"><div class="prohib-icon">🔴</div><div><h4>PROTECCIÓN AMBIENTAL</h4><p>Estrictamente prohibido el manejo inadecuado y mala clasificación de residuos. Prohibido permitir derrames de productos petrolíferos por medidas inadecuadas.</p></div></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">🚫 Prohibiciones de Gestión de Seguridad — Conducta y Administración</div>
+      <div class="prohib-list">
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>DROGAS Y ESTUPEFACIENTES — RESCISIÓN INMEDIATA</h4><p>Prohibido usar, transportar, vender u ocultar drogas, medicamentos inhalables o bebidas estimulantes en instalaciones SINOPEC.</p></div></div>
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>ARMAS ILEGALES — RESCISIÓN INMEDIATA</h4><p>Prohibido usar, fabricar, vender o poseer armas de fuego, munición u objetos similares en instalaciones o en el desempeño de funciones.</p></div></div>
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>JUEGOS DE AZAR — RESCISIÓN INMEDIATA</h4><p>Estrictamente prohibido cualquier tipo de juego en las instalaciones SINOPEC.</p></div></div>
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>ALCOHOL EN EL TRABAJO — FALTA GRAVE</h4><p>Prohibido acceder al puesto tras consumir bebidas alcohólicas. Falta grave con visto bueno ante el Ministerio de Trabajo.</p></div></div>
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>DISTRACCIONES EN TURNO</h4><p>Prohibido usar móvil, dormir o realizar actividades de ocio durante horas laborales.</p></div></div>
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>ORDEN Y CONVIVENCIA</h4><p>Prohibido formar bandas, difundir rumores, incitar conflictos, insultos, peleas o acoso a compañeros.</p></div></div>
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>DIFUSIÓN DE INFORMACIÓN — REDES SOCIALES</h4><p>Prohibido enviar fotos, videos o reportes que revelen información confidencial a entidades externas sin autorización. No publicar en redes sociales.</p></div></div>
+        <div class="prohib-item cond"><div class="prohib-icon">🔴</div><div><h4>REPORTE DE DAÑOS Y REVENTA</h4><p>Prohibido ocultar, falsificar o retrasar la notificación de daños en equipos. Prohibido revender materiales de SINOPEC o del cliente.</p></div></div>
+      </div>
+      <div style="background:#CC0000;color:#fff;padding:14px;border-radius:var(--radius);margin-top:12px;font-size:13px;line-height:1.5">
+        <strong>⚠️ CONSECUENCIAS — ART. 59 REGLAMENTO INTERNO:</strong> El incumplimiento de las normas de seguridad de la empresa, cause o no pérdidas económicas o riesgos a la integridad, será causal de terminación de la relación laboral por falta de probidad o incumplimiento grave de obligaciones, sin perjuicio de las multas y acciones judiciales correspondientes conforme a la legislación ecuatoriana vigente.
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">📄 Documentos Oficiales</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:#F5F5F5;border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;border:1.5px solid #DDD">
+          <div style="font-size:32px">📄</div>
+          <div style="flex:1"><div style="font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Prohibiciones Operacionales</div><div style="font-size:12px;color:#888">Operaciones de perforación — SINOPEC Ecuador</div></div>
+          <a href="https://drive.google.com/file/d/1wwVuSF1E4Q2AeqZjz5QrPeS_cktMfjzU/view?usp=sharing" target="_blank" class="pol-doc-btn">ABRIR →</a>
+        </div>
+        <div style="background:#F5F5F5;border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;border:1.5px solid #DDD">
+          <div style="font-size:32px">📄</div>
+          <div style="flex:1"><div style="font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Prohibiciones Conductuales</div><div style="font-size:12px;color:#888">Conducta y administración — SINOPEC Ecuador</div></div>
+          <a href="https://drive.google.com/file/d/1gOl5kM7hLPiOWzxy3wXRB1RdRraBi-q-/view?usp=sharing" target="_blank" class="pol-doc-btn">ABRIR →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m5')">← MOD. 5</button>
+    <button class="nav-next" onclick="next('pg-m7')">MÓDULO 7 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MOD 7 — LSR IOGP ═══════════════════════ -->
+<div id="pg-m7" class="page">
+  <div class="mod-hero mh7">
+    <div class="mod-meta"><span class="mod-num">07</span><span class="mod-tag">IOGP LSR</span></div>
+    <div class="mod-title">LIFE SAVING RULES — IOGP</div>
+    <div class="mod-sub">9 Reglas Globales · Videos · Casos Reales</div>
+    <div class="mod-dur">⏱ 60 MIN · MÓDULO 7 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div class="info-warn"><strong>IMPORTANTE:</strong> Las Life Saving Rules IOGP son el estándar global de la industria. Violarlas, incluso una vez, implica retiro inmediato del taladro sin excepción.</div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">01</span><span class="acc-lbl">PERMISO DE TRABAJO (PTW)</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Obtener autorización antes de iniciar cualquier trabajo de riesgo.</div>
+          <div><strong>REQUISITOS</strong><ul><li>PTW aprobado y firmado antes de iniciar</li><li>Leer y entender el permiso con el equipo</li><li>Renovar si las condiciones cambian</li><li>Cierre formal al concluir el trabajo</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Texas, 2010</strong><p>Contratista inició trabajo eléctrico con PTW de otro sistema. El error causó una electrocución fatal. El PTW no correspondía al área exacta.</p></div>
+        <a href="https://drive.google.com/file/d/1bH0tmeMQfviOAk7GKbUdFHArQwNgdusd/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Permiso de Trabajo</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">02</span><span class="acc-lbl">TRABAJO EN ALTURA</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Protegerse contra caídas cuando se trabaja a 1.8m o más.</div>
+          <div><strong>REQUISITOS</strong><ul><li>Arnés certificado EN 361 o ANSI Z359</li><li>Anclar a punto certificado (≥2000 kg)</li><li>Herramientas aseguradas, zona de exclusión abajo</li><li>Factor de caída máximo 1 + absorbedor de impacto</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Colombia, 2018</strong><p>Técnico cayó 6m del derrick. El conector de línea de vida estaba corroído y falló. No se realizó inspección preoperacional del arnés.</p></div>
+        <a href="https://drive.google.com/file/d/1MzCJUXsmT2ScoNUt7jBbRIMXtJ6V40Lo/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Trabajo en Altura</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">03</span><span class="acc-lbl">ESPACIOS CONFINADOS</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Comprobar la atmósfera y controlar los peligros antes de entrar.</div>
+          <div><strong>REQUISITOS</strong><ul><li>O₂: 19.5-23.5% — LEL: &lt;10% — H₂S: &lt;1ppm</li><li>Vigía externo permanente y comunicación constante</li><li>Plan de rescate activado ANTES de entrar</li><li>Permiso de entrada aprobado y comunicado</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Ecuador, 2015</strong><p>Dos trabajadores fallecieron en fosa de residuos por H₂S acumulado sin ventilación. No había medición previa ni vigía exterior.</p></div>
+        <a href="https://drive.google.com/file/d/1RNFHdCnFL8ypYlD-7VCplmeexaiQM-c7/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Espacios Confinados</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">04</span><span class="acc-lbl">AISLAMIENTO DE ENERGÍAS (LOTO)</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Verificar el aislamiento de energías antes de cualquier intervención en equipos.</div>
+          <div><strong>REQUISITOS</strong><ul><li>Identificar TODAS las fuentes de energía</li><li>Candado personal + tarjeta de peligro por cada trabajador</li><li>Probar energía cero (Try) antes de intervenir</li><li>Solo el propietario del candado puede retirarlo</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Perú, 2017</strong><p>Mantenimiento en bomba de lodo sin LOTO. Un colega arrancó el equipo remotamente. El operador sufrió amputación de mano.</p></div>
+        <a href="https://drive.google.com/file/d/1k0RZxDJJ9HmtfaDLUwxHx-zYs0cVeI6i/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Aislamiento LOTO</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">05</span><span class="acc-lbl">CONDUCCIÓN SEGURA</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Seguir los estándares de conducción segura en todo viaje operacional.</div>
+          <div><strong>REQUISITOS</strong><ul><li>Cinturón de seguridad siempre, todos los ocupantes</li><li>Celular guardado — sin excepciones</li><li>Check-list vehicular antes de cada viaje</li><li>Máximo 8 horas de conducción por día — pausa de 15 min cada 2 horas</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Ecuador, 2021</strong><p>Conductor giró a 80 km/h en vía secundaria, volcó la camioneta. El pasajero sin cinturón falleció. El conductor con cinturón sobrevivió.</p></div>
+        <a href="https://drive.google.com/file/d/1CTdakQEc2nPcKFvYMuw43DdQiUNqo9WK/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Manejo Defensivo</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">06</span><span class="acc-lbl">LÍNEA DE FUEGO</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Posicionarse siempre fuera de la trayectoria de fuerzas potencialmente liberadas.</div>
+          <div><strong>REQUISITOS</strong><ul><li>Identificar la línea de fuego antes de cada operación</li><li>Durante conexión de tuberías: alejarse del eje</li><li>Izaje: nadie debajo de la carga, nunca</li><li>Alertar proactivamente a compañeros</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Oriente Medio, 2020</strong><p>Tubería bajo presión se desconectó inesperadamente. El operador en la línea de fuego sufrió heridas múltiples. El compañero posicionado lateralmente resultó ileso.</p></div>
+        <a href="https://drive.google.com/file/d/1knrSDBpJ3hh626UIhtbxB9DLPiyuq10G/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Línea de Fuego</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">07</span><span class="acc-lbl">IZAJE DE CARGAS</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Planificar y supervisar el izaje para prevenir accidentes.</div>
+          <div><strong>REQUISITOS</strong><ul><li>Certificación vigente del operador de grúa</li><li>Inspección del equipo de izaje antes de cada uso</li><li>Zona de exclusión establecida y respetada</li><li>Señalero certificado, comunicación por radio</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Ecuador, 2019</strong><p>Eslinga falló por desgaste no detectado. La carga cayó sobre una persona dentro de la zona de exclusión.</p></div>
+        <a href="https://drive.google.com/file/d/1KXnOwBI1sUu6RvM5UvgZf3-CDMLAq-2A/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Izaje Mecánico</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">08</span><span class="acc-lbl">BYPASS DE SISTEMAS DE SEGURIDAD</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Obtener autorización antes de inhabilitar cualquier sistema de seguridad.</div>
+          <div><strong>REQUISITOS</strong><ul><li>Autorización escrita del Rig Manager y HSE</li><li>Medidas compensatorias activas durante el bypass</li><li>Tiempo mínimo estrictamente necesario</li><li>Registro documentado de inicio y cierre</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Golfo de México, 2010</strong><p>Desastre Deepwater Horizon: múltiples bypasses no documentados. 11 vidas, $65 billones en daños.</p></div>
+        <a href="https://drive.google.com/file/d/1AQSeo38GKjy_0MwAPsxrfFMI47LaORqW/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Bypass Sistemas</span></a>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="toggleAcc(this)"><span class="acc-num">09</span><span class="acc-lbl">TRABAJO EN CALIENTE</span><span class="acc-icon">▼</span></div>
+      <div class="acc-body">
+        <div class="acc-row">
+          <div><strong>REGLA</strong>Controlar las fuentes de ignición en áreas con materiales inflamables.</div>
+          <div><strong>REQUISITOS</strong><ul><li>PTW de trabajo en caliente aprobado y vigente</li><li>Atmósfera segura: &lt;10% LEL verificado</li><li>Extintor y brigada contraincendio disponibles</li><li>Vigía contra incendio durante toda la operación</li></ul></div>
+        </div>
+        <div class="case-real"><strong>CASO REAL — Texas, 2008</strong><p>Soldadura en tubería sin purgar. Residuos de hidrocarburo explotaron. Tres trabajadores con quemaduras graves.</p></div>
+        <a href="https://drive.google.com/file/d/1ItX1w8dJd4qXTDfMzjy6EEcSxW2hiN0l/view?usp=sharing" target="_blank" class="vbtn"><div class="vbtn-play">▶</div><span class="vbtn-text">VER VIDEO — Trabajo en Caliente</span></a>
+      </div>
+    </div>
+
+    <div class="blk" style="margin-top:24px">
+      <div class="blk-title">💡 Caso Práctico</div>
+      <div class="case-box">
+        <div class="case-lbl">SCENARIO — LOTO</div>
+        <div class="case-q">Un Electricista va a cambiar un fusible del tablero principal. El Rig Manager presiona para hacerlo rápido. El electricista dice: "Es solo cambiar un fusible, no necesito LOTO." ¿Cuál es la situación correcta?</div>
+        <div class="q-opts" id="qo_m7">
+          <button class="q-btn" onclick="qa('m7',this,false)">A) Tiene razón — cambiar un fusible es menor y no requiere LOTO si hay experiencia.</button>
+          <button class="q-btn" onclick="qa('m7',this,false)">B) Se puede proceder si el Rig Manager lo autoriza verbalmente en una emergencia operacional.</button>
+          <button class="q-btn" onclick="qa('m7',this,true)">C) El LOTO es obligatorio independientemente del tiempo o la urgencia. Nada justifica omitirlo.</button>
+          <button class="q-btn" onclick="qa('m7',this,false)">D) Puede proceder si un colega vigila que nadie toque los controles mientras trabaja.</button>
+        </div>
+        <div id="fb_m7" class="fb-box"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m6')">← MOD. 6</button>
+    <button class="nav-next" onclick="next('pg-m8')">MÓDULO 8 →</button>
+  </div>
+</div>
+
+<!-- ═══════ MOD 8 ═══════ -->
+<div id="pg-m8" class="page">
+  <div class="mod-hero mh8">
+    <div class="mod-meta"><span class="mod-num">08</span><span class="mod-tag">REGLAS ORO</span></div>
+    <div class="mod-title">REGLAS DE ORO SINOPEC</div>
+    <div class="mod-sub">Documentos Oficiales · Caso: Violación Reglamento Interno</div>
+    <div class="mod-dur">⏱ 45 MIN · MÓDULO 8 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div class="blk">
+      <div class="blk-title">🏅 Reglas de Oro y Cultura de Seguridad</div>
+      <p style="font-size:14px;color:#555;margin-bottom:16px;line-height:1.7">Las Reglas de Oro de SINOPEC complementan las Life Saving Rules con compromisos específicos de comportamiento en campo. Son el estándar mínimo de conducta operacional.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:#F5F5F5;border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;border:1.5px solid #DDD">
+          <div style="font-size:32px">📄</div>
+          <div style="flex:1"><div style="font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Reglas de Oro SINOPEC</div><div style="font-size:12px;color:#888">SSFF_SNP_Ecuador_Ver1_Rev0</div></div>
+          <a href="https://drive.google.com/file/d/1qvLhb4b_LfBJyxYoyUvGRP9wssMtOgLV/view?usp=sharing" target="_blank" class="pol-doc-btn">ABRIR →</a>
+        </div>
+        <div style="background:#F5F5F5;border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;border:1.5px solid #DDD">
+          <div style="font-size:32px">📄</div>
+          <div style="flex:1"><div style="font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Cultura de Seguridad SINOPEC</div><div style="font-size:12px;color:#888">Documento corporativo HSE</div></div>
+          <a href="https://drive.google.com/file/d/1h6opHd1Bw6O-7kGM3OsqvXKOqwfst0N6/view?usp=sharing" target="_blank" class="pol-doc-btn">ABRIR →</a>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">💡 Caso Práctico — Violación del Reglamento Interno</div>
+      <div class="case-box">
+        <div class="case-lbl">SCENARIO — FALSIFICACIÓN DE REGISTROS</div>
+        <div class="case-q">Al finalizar el turno nocturno, el Driller descubre que el registro de inspección de la BOP muestra firmas de los últimos 3 días, pero el equipo estuvo inoperativo el día anterior. El operador admite que "completó" los registros para no justificar la parada ante el Company Man. ¿Qué consecuencia aplica según el Reglamento Interno?</div>
+        <div class="q-opts" id="qo_m8">
+          <button class="q-btn" onclick="qa('m8',this,false)">A) Amonestación escrita severa, capacitación obligatoria y seguimiento por 6 meses.</button>
+          <button class="q-btn" onclick="qa('m8',this,false)">B) Suspensión de 15 días sin goce de sueldo, dado que no hubo accidente como consecuencia.</button>
+          <button class="q-btn" onclick="qa('m8',this,true)">C) Terminación inmediata por falsificación de registros de seguridad — falta grave. Posible acción legal por comprometer la integridad del sistema de seguridad del pozo.</button>
+          <button class="q-btn" onclick="qa('m8',this,false)">D) Traslado a otro taladro con amonestación verbal en su expediente.</button>
+        </div>
+        <div id="fb_m8" class="fb-box"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m7')">← MOD. 7</button>
+    <button class="nav-next" onclick="next('pg-m9')">MÓDULO 9 →</button>
+  </div>
+</div>
+
+<!-- ═══════ MOD 9 — SWA ═══════ -->
+<div id="pg-m9" class="page">
+  <div class="mod-hero mh9">
+    <div class="mod-meta"><span class="mod-num">09</span><span class="mod-tag">SWA</span></div>
+    <div class="mod-title">STOP WORK AUTHORITY</div>
+    <div class="mod-sub">Derecho y Obligación · Proceso de 5 Pasos</div>
+    <div class="mod-dur">⏱ 30 MIN · MÓDULO 9 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div class="swa-hero">
+      <div class="swa-pulse"><div class="swa-stop">STOP</div></div>
+      <div class="swa-text">
+        <h3>¿Ves algo inseguro?<br><strong>¡DETÉN EL TRABAJO!</strong></h3>
+        <p>Es tu DERECHO y tu OBLIGACIÓN. No existe trabajo tan urgente que justifique arriesgar una vida.</p>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">🛑 ¿Cuándo Detener el Trabajo?</div>
+      <div class="el-grid">
+        <div class="el-item"><div class="el-num" style="background:var(--red)">!</div><div><strong>Riesgo inminente</strong><p>Si alguien está a punto de resultar herido: PARA ahora, sin dudar.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--red)">!</div><div><strong>Condiciones cambiaron</strong><p>El clima cambió, llegó gas inesperado, el equipo falló después del PTW.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--red)">!</div><div><strong>Procedimiento incumplido</strong><p>El trabajo se ejecuta diferente a lo planificado en el permiso.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--red)">!</div><div><strong>"No me siento seguro"</strong><p>Confía en tu instinto. Más vale parar y analizar que lamentar.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--red)">!</div><div><strong>Duda sobre procedimiento</strong><p>Si el equipo no sabe exactamente cómo ejecutar el siguiente paso.</p></div></div>
+        <div class="el-item"><div class="el-num" style="background:var(--red)">!</div><div><strong>EPP inadecuado o dañado</strong><p>El equipo de protección no es el correcto o alguien no lo usa.</p></div></div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title">📋 El Proceso SWA — 5 Pasos</div>
+      <div class="swa-steps">
+        <div class="swa-step"><div class="swa-n" style="background:var(--red)">1</div><span><strong>DETENER</strong> — Di "STOP" claramente. Asegúrate de que todos escuchen.</span></div>
+        <div class="swa-step"><div class="swa-n" style="background:var(--orange)">2</div><span><strong>NOTIFICAR</strong> — Informa a tu supervisor directo sobre la razón de la parada.</span></div>
+        <div class="swa-step"><div class="swa-n" style="background:var(--gold)">3</div><span><strong>INVESTIGAR</strong> — Analiza la condición e identifica el peligro con todo el equipo.</span></div>
+        <div class="swa-step"><div class="swa-n" style="background:var(--green)">4</div><span><strong>CORREGIR</strong> — Implementa los controles. Si no es posible, escala a la Gerencia.</span></div>
+        <div class="swa-step"><div class="swa-n" style="background:var(--blue)">5</div><span><strong>REANUDAR</strong> — Solo cuando todos están seguros de que el peligro fue controlado.</span></div>
+      </div>
+    </div>
+    <div class="info-ok"><strong>🛡️ PROTECCIÓN DEL TRABAJADOR:</strong> Ningún trabajador de SINOPEC Ecuador puede ser sancionado, amenazado ni perjudicado por haber ejercido su Stop Work Authority de buena fe. Quien ejerza represalias será sancionado disciplinariamente.</div>
+    <div class="blk">
+      <div class="blk-title">💡 Caso Práctico</div>
+      <div class="case-box">
+        <div class="case-lbl">SCENARIO — STOP WORK AUTHORITY</div>
+        <div class="case-q">Durante un izaje de sarta de tubería, un Floorhand nuevo nota que la eslinga tiene varios hilos rotos visibles. El Driller está a punto de iniciar la operación. El Company Man espera resultados urgentes. ¿Qué debe hacer el Floorhand?</div>
+        <div class="q-opts" id="qo_m9">
+          <button class="q-btn" onclick="qa('m9',this,false)">A) Esperar a que termine el izaje y reportar lo observado después, para no retrasar la operación urgente.</button>
+          <button class="q-btn" onclick="qa('m9',this,false)">B) Decírselo al compañero de al lado para que se lo diga al Driller, sin intervenir directamente por ser nuevo.</button>
+          <button class="q-btn" onclick="qa('m9',this,true)">C) Ejercer inmediatamente Stop Work Authority — decir "STOP" claramente y señalar la eslinga dañada. Ser nuevo no cambia su derecho y obligación de actuar.</button>
+          <button class="q-btn" onclick="qa('m9',this,false)">D) Alejarse del área para protegerse sin alertar a nadie, para no meterse en problemas siendo nuevo.</button>
+        </div>
+        <div id="fb_m9" class="fb-box"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m8')">← MOD. 8</button>
+    <button class="nav-next" onclick="next('pg-m10')">MÓDULO 10 →</button>
+  </div>
+</div>
+
+<!-- ═══════ MOD 10 — COMPROMISOS ═══════ -->
+<div id="pg-m10" class="page">
+  <div class="mod-hero mh10">
+    <div class="mod-meta"><span class="mod-num">10</span><span class="mod-tag">COMPROMISO</span></div>
+    <div class="mod-title">COMPROMISO PERSONAL HSE</div>
+    <div class="mod-sub">Mis 5 Compromisos · Firma Digital · Declaración PDF</div>
+    <div class="mod-dur">⏱ 30 MIN · MÓDULO 10 DE 10</div>
+  </div>
+  <div class="mod-body">
+    <div class="blk">
+      <div class="blk-title">🤝 Mis 5 Compromisos HSE</div>
+      <p style="font-size:14px;color:#555;margin-bottom:16px;line-height:1.7">Marque cada compromiso para confirmar que lo ha leído, comprendido y acepta cumplirlo en todas las instalaciones de SINOPEC Ecuador.</p>
+      <div class="commit-list">
+        <div class="commit-item"><input type="checkbox" id="c1" onchange="checkComm()"><label for="c1"><strong>Compromiso 1 — Mi Seguridad Personal:</strong> Me comprometo a identificar los peligros en mi área de trabajo, usar el EPP correcto en todo momento y nunca iniciar una tarea sin entender completamente los riesgos involucrados.</label></div>
+        <div class="commit-item"><input type="checkbox" id="c2" onchange="checkComm()"><label for="c2"><strong>Compromiso 2 — Cero Accidentes:</strong> Me comprometo a reportar TODOS los incidentes, cuasi-accidentes y condiciones inseguras que observe, sin miedo y de inmediato, sin importar quien esté involucrado.</label></div>
+        <div class="commit-item"><input type="checkbox" id="c3" onchange="checkComm()"><label for="c3"><strong>Compromiso 3 — Protección Ambiental:</strong> Me comprometo a gestionar responsablemente los residuos, prevenir derrames y reportar cualquier afectación ambiental que observe en el campo.</label></div>
+        <div class="commit-item"><input type="checkbox" id="c4" onchange="checkComm()"><label for="c4"><strong>Compromiso 4 — Cultura de Reporte:</strong> Me comprometo a utilizar las herramientas de reporte disponibles (tarjetas STOP, near miss, observaciones preventivas) de forma regular y constructiva.</label></div>
+        <div class="commit-item"><input type="checkbox" id="c5" onchange="checkComm()"><label for="c5"><strong>Compromiso 5 — Stop Work Authority:</strong> Me comprometo a ejercer mi derecho y obligación de detener cualquier trabajo que considere inseguro, sin importar presiones operacionales ni mi antigüedad en la empresa.</label></div>
+        <div class="commit-item"><input type="checkbox" id="c6" onchange="checkComm()"><label for="c6"><strong>Compromiso 6 — Cero Tolerancia al Alcohol:</strong> Me comprometo a cumplir estrictamente la Política de Alcohol, Drogas y Tabaquismo de SINOPEC: ingresar a las instalaciones con 0.00 g/L de alcoholemia, sin excepción. Entiendo que cualquier nivel de alcohol es causal de terminación inmediata del contrato.</label></div>
+      </div>
+    </div>
+    <!-- Firma: aparece al marcar todos los compromisos -->
+    <div id="sig-section" style="display:none">
+      <div class="blk">
+        <div class="blk-title">✍️ Firma Digital — Opcional</div>
+        <p style="font-size:13px;color:#555;margin-bottom:12px">Puede firmar en el recuadro y descargar su Declaración HSE antes de continuar. La firma es opcional para avanzar al examen.</p>
+        <div class="sig-pad-wrap"><canvas id="sigCanvas" height="160"></canvas></div>
+        <div class="sig-btns">
+          <button class="sig-btn sig-btn-clear" onclick="clearSig()">🗑️ BORRAR</button>
+          <button class="sig-btn sig-btn-dl" onclick="downloadDeclaration()">📥 DESCARGAR DECLARACIÓN PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón IR AL EXAMEN: aparece al marcar todos los compromisos, fuera de sig-section -->
+    <div id="btn-test-wrap" style="display:none;text-align:center;margin-top:24px;padding-bottom:20px">
+      <p style="font-size:13px;color:#555;margin-bottom:12px">Ha completado todos sus compromisos HSE. Puede continuar a la evaluación final.</p>
+      <button class="btn-red" onclick="goTest()">IR A LA EVALUACIÓN FINAL ▶</button>
+    </div>
+  </div>
+  <div class="mod-nav">
+    <button class="nav-prev" onclick="go('pg-m9')">← MOD. 9</button>
+  </div>
+</div>
+
+<!-- ═══════ EVALUACIÓN ═══════ -->
+<div id="pg-test" class="page">
+  <div class="mod-hero" style="background:linear-gradient(135deg,#1A1A1A,#2D1A00)">
+    <div class="mod-meta"><span class="mod-num">📝</span><span class="mod-tag">EVALUACIÓN</span></div>
+    <div class="mod-title">EVALUACIÓN FINAL</div>
+    <div class="mod-sub">10 Preguntas Aleatorias · 80% Mínimo (8/10)</div>
+  </div>
+  <div class="mod-body">
+    <div id="test-start-area">
+      <div class="test-info">Se seleccionan <strong>2 preguntas de cada banco</strong> (Cultura HSE, Políticas, Reglamento, Prohibiciones, Life Saving Rules) = <strong>10 preguntas aleatorias</strong></div>
+      <div style="text-align:center"><button class="btn-red" onclick="startTest()">INICIAR EVALUACIÓN ▶</button></div>
+    </div>
+    <div id="test-area" style="display:none">
+      <div id="test-prog"><div id="test-prog-fill"></div></div>
+      <div id="test-qbox"></div>
+      <div style="text-align:center;margin-top:20px"><button class="btn-red" id="submit-btn" onclick="submitTest()">ENVIAR EVALUACIÓN ▶</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ RESULTADO ═══════ -->
+<div id="pg-result" class="page">
+  <div class="mod-body" style="padding:40px 20px">
+    <div id="result-area" style="max-width:600px;margin:0 auto;text-align:center"></div>
+  </div>
+</div>
+
+<!-- ═══════ CERTIFICADO ═══════ -->
+<div id="pg-cert" class="page">
+  <div class="mod-body">
+    <div class="cert-actions" style="text-align:right;margin-bottom:12px">
+      <button class="btn-red" onclick="window.print()" style="font-size:13px;padding:10px 24px">🖨️ IMPRIMIR</button>
+    </div>
+    <div class="cert-wrap">
+      <div class="cert">
+        <div class="cert-corner cc-tl"></div><div class="cert-corner cc-tr"></div>
+        <div class="cert-corner cc-bl"></div><div class="cert-corner cc-br"></div>
+        <div class="cert-stripe"></div>
+        <div class="cert-logo-area">
+          <img src="https://drive.google.com/uc?export=view&id=11Ld7ATPOFHC0BSDQA9mGnlO6DaugE7l9" alt="SINOPEC" style="height:50px;object-fit:contain" onerror="this.outerHTML='<div style=\'font-family:Oswald,sans-serif;font-size:22px;font-weight:700;color:var(--red)\'>SINOPEC</div>'">
+        </div>
+        <div class="cert-co">SINOPEC International Petroleum Service Corporation — Ecuador</div>
+        <div class="cert-title">CERTIFICADO DE APROBACIÓN</div>
+        <div class="cert-stitle">CURSO DE CULTURA HSE SINOPEC ECUADOR</div>
+        <div class="cert-div"></div>
+        <div class="cert-label">Certifica que</div>
+        <div class="cert-name" id="c-nom">—</div>
+        <div class="cert-role" id="c-rol">—</div>
+        <div class="cert-label" style="margin:10px 0">Ha completado satisfactoriamente el<br><strong>"CULTURA HSE SINOPEC ECUADOR"</strong></div>
+        <div class="cert-scores">
+          <div class="cert-score-box"><div class="cert-sv" id="c-score">—</div><div class="cert-sl">Calificación</div></div>
+          <div class="cert-score-box"><div class="cert-sv" style="color:var(--blue)">8 HORAS</div><div class="cert-sl">Duración</div></div>
+          <div class="cert-score-box"><div class="cert-sv" style="font-size:14px;color:#333" id="c-date">—</div><div class="cert-sl">Fecha</div></div>
+        </div>
+        <div class="cert-code" id="c-code">HSE-ECU-000000</div>
+        <div class="cert-div"></div>
+        <div class="cert-sigs">
+          <div class="cert-sig"><div class="csig-line"></div><div class="csig-name">Gerencia HSE</div><div class="csig-title">SINOPEC Ecuador</div></div>
+          <div class="cert-sig"><div class="csig-line"></div><div class="csig-name" id="c-signom">PARTICIPANTE</div><div class="csig-title" id="c-sigcar">—</div></div>
+          <div class="cert-sig"><div class="csig-line"></div><div class="csig-name">Rig Manager</div><div class="csig-title" id="c-sigtal">Operaciones</div></div>
+        </div>
+        <div class="cert-bot"></div>
+      </div>
+    </div>
+    <div class="cert-actions" style="text-align:center;margin-top:16px">
+      <button onclick="go('pg-hero')" style="background:#555;color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;padding:10px 24px;border-radius:4px;cursor:pointer">↩ VOLVER AL INICIO</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── SUPABASE CONFIG ── */
+var SUPA_URL='https://khimwbzetrnzlmmycvrx.supabase.co';
+var SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtoaW13YnpldHJuemxtbXljdnJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5MDQ0MTIsImV4cCI6MjA5NjQ4MDQxMn0.Z_Cx2GVygi8lWrbGQDsfo_5HrAK_lmVkMhWfwQqz5sg';
+
+/* ── SUPA HELPERS ── */
+function supaHeaders(){
+  return{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'};
+}
+async function supaInsert(table,data){
+  try{
+    var r=await fetch(SUPA_URL+'/rest/v1/'+table,{method:'POST',headers:supaHeaders(),body:JSON.stringify(data)});
+    var json=await r.json();
+    return Array.isArray(json)?json[0]:json;
+  }catch(e){console.warn('supaInsert error',e);return null;}
+}
+async function supaUpdate(table,id,data){
+  try{
+    await fetch(SUPA_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'PATCH',headers:supaHeaders(),body:JSON.stringify(data)});
+  }catch(e){console.warn('supaUpdate error',e);}
+}
+async function supaLog(tipo,detalle){
+  if(!P.dbId) return;
+  try{
+    await fetch(SUPA_URL+'/rest/v1/actividad_log',{method:'POST',headers:supaHeaders(),
+      body:JSON.stringify({participante_id:P.dbId,tipo:tipo,detalle:detalle})});
+  }catch(e){}
+}
+
+/* ── APP STATE ── */
+var P={},done=[],tQ=[],tA={},tSc=0,sigC,sigX,drawing=false,sigInit=false;
+
+var FB={
+  m1:'La respuesta correcta es C. El Liderazgo Visible exige actuar de inmediato ante cualquier acto inseguro. Tolerar el incumplimiento, aunque sea momentáneo, debilita toda la cultura de seguridad del equipo.',
+  m2:'La respuesta correcta es C. La auditoría corresponde a la fase VERIFICAR. Al detectar la desviación, el siguiente paso obligatorio es ACTUAR con una acción correctiva documentada (CAPA).',
+  m4:'La respuesta correcta es C. Ante un incidente de violencia se debe notificar y reportar formalmente. Grabar y difundir por redes viola la Política de Comportamiento y puede agravar la situación.',
+  m5:'La respuesta correcta es C. La política establece 0.00 g/L de tolerancia cero. Ningún nivel es aceptable. La antigüedad ni el historial previo modifican la sanción para una falta grave.',
+  m7:'La respuesta correcta es C. El LOTO es una Life Saving Rule IOGP. No hay urgencia operacional, orden del supervisor ni duración de tarea que justifique omitirlo. La producción nunca está por encima de una vida.',
+  m8:'La respuesta correcta es C. La falsificación de registros de seguridad es una falta grave. No haber ocurrido un accidente no modifica la gravedad. Falsificar compromete la integridad del sistema de seguridad del pozo.',
+  m9:'La respuesta correcta es C. El SWA es el derecho y obligación de TODO trabajador, sin importar antigüedad ni rango. Ser nuevo no exime de esta responsabilidad. Actuar de inmediato puede salvar vidas.'
+};
+
+function go(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  updateProg();
+}
+
+async function next(id){
+  var mod=id.replace('pg-','');
+  if(done.indexOf(mod)<0) done.push(mod);
+  go(id);
+  var mods=done.filter(function(d){return d.startsWith('m');}).length;
+  var pct=Math.min(100,Math.round(mods/10*100));
+  if(P.dbId){
+    await supaUpdate('participantes',P.dbId,{modulos_completados:mods,porcentaje_avance:pct});
+    await supaLog('modulo_completado','Completó '+mod+' — avance '+pct+'%');
+  }
+}
+
+function updateProg(){
+  var pct=Math.min(100,Math.round(done.length/10*100));
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-txt').textContent=pct+'%';
+}
+
+async function registrar(){
+  var n=document.getElementById('r_nom').value.trim();
+  var a=document.getElementById('r_ape').value.trim();
+  var c=document.getElementById('r_ced').value.trim();
+  var car=document.getElementById('r_car').value.trim();
+  var tal=document.getElementById('r_tal').value;
+  if(!n||!a||!c||!car||!tal){alert('Por favor complete todos los campos obligatorios (*).');return;}
+  P={nom:n,ape:a,ced:c,car:car,tal:tal,full:n+' '+a};
+  var btn=document.querySelector('#pg-reg .btn-red');
+  if(btn){btn.disabled=true;btn.textContent='GUARDANDO...';}
+  var rec=await supaInsert('participantes',{
+    nombres:n,apellidos:a,cedula:c,cargo:car,taladro:tal,
+    modulos_completados:0,porcentaje_avance:0,estado:'en_progreso'
+  });
+  if(rec&&rec.id) P.dbId=rec.id;
+  if(btn){btn.disabled=false;btn.textContent='COMENZAR ▶';}
+  await supaLog('registro','Inicio del curso');
+  go('pg-m1');
+}
+
+function togglePol(hd){
+  var body=hd.nextElementSibling;
+  var arr=hd.querySelector('.pol-arr');
+  var isOpen=body.classList.contains('open');
+  document.querySelectorAll('.pol-body').forEach(function(b){b.classList.remove('open')});
+  document.querySelectorAll('.pol-arr').forEach(function(a){a.style.transform='';});
+  if(!isOpen){body.classList.add('open');arr.style.transform='rotate(180deg)';}
+}
+
+function toggleAcc(hd){
+  var body=hd.nextElementSibling;
+  var icon=hd.querySelector('.acc-icon');
+  var isOpen=body.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(function(b){b.classList.remove('open')});
+  document.querySelectorAll('.acc-icon').forEach(function(i){i.style.transform='';});
+  if(!isOpen){body.classList.add('open');icon.style.transform='rotate(180deg)';}
+}
+
+function qa(mod,btn,correct){
+  var box=document.getElementById('qo_'+mod);
+  var fb=document.getElementById('fb_'+mod);
+  box.querySelectorAll('.q-btn').forEach(function(b){
+    b.disabled=true;
+    if(b.getAttribute('onclick').indexOf(',this,true)')>-1) b.classList.add('correct');
+  });
+  if(!correct) btn.classList.add('wrong');
+  fb.style.display='block';
+  if(correct){
+    fb.className='fb-box fb-ok';
+    fb.innerHTML='<strong>CORRECTO.</strong> Excelente. Ha demostrado comprensión del principio aplicado a situaciones reales de campo.';
+  } else {
+    fb.className='fb-box fb-err';
+    fb.innerHTML='<strong>INCORRECTO.</strong> '+(FB[mod]||'Revise el contenido del módulo y seleccione la respuesta correcta.');
+  }
+}
+
+async function checkComm(){
+  var all=['c1','c2','c3','c4','c5','c6'].every(function(id){return document.getElementById(id).checked;});
+  var sigSec=document.getElementById('sig-section');
+  var btnWrap=document.getElementById('btn-test-wrap');
+  if(all){
+    sigSec.style.display='block';
+    btnWrap.style.display='block';
+    btnWrap.scrollIntoView({behavior:'smooth',block:'center'});
+    initSig();
+    if(P.dbId&&!P.compromisosSaved){
+      P.compromisosSaved=true;
+      var textos=[
+        'Mi Seguridad Personal: identificar peligros, usar EPP correcto, no iniciar tarea sin entender riesgos.',
+        'Cero Accidentes: reportar TODOS los incidentes, cuasi-accidentes y condiciones inseguras de inmediato.',
+        'Protección Ambiental: gestionar residuos responsablemente, prevenir derrames, reportar afectaciones.',
+        'Cultura de Reporte: usar tarjetas STOP, near miss y observaciones preventivas de forma regular.',
+        'Stop Work Authority: ejercer el derecho de detener trabajo inseguro sin importar presiones operacionales.',
+        'Cero Tolerancia al Alcohol: ingresar con 0.00 g/L de alcoholemia, sin excepción.'
+      ];
+      for(var i=0;i<textos.length;i++){
+        await supaInsert('compromisos',{participante_id:P.dbId,compromiso_numero:i+1,descripcion:textos[i],aceptado:true});
+      }
+      await supaUpdate('participantes',P.dbId,{compromisos_firmados:true,fecha_compromisos:new Date().toISOString()});
+      await supaLog('compromisos','6 compromisos HSE aceptados');
+    }
+  } else {
+    sigSec.style.display='none';
+    btnWrap.style.display='none';
+  }
+}
+
+function initSig(){
+  if(sigInit) return;
+  sigC=document.getElementById('sigCanvas');
+  // Set canvas width after it becomes visible
+  setTimeout(function(){
+    var w=sigC.parentElement.offsetWidth-4;
+    sigC.width=w>0?w:320;
+  },50);
+  sigX=sigC.getContext('2d');
+  sigX.strokeStyle='#222';sigX.lineWidth=2.5;sigX.lineCap='round';sigX.lineJoin='round';
+  function pos(e){
+    var r=sigC.getBoundingClientRect(),sc=sigC.width/r.width;
+    var s=e.touches?e.touches[0]:e;
+    return{x:(s.clientX-r.left)*sc,y:(s.clientY-r.top)*sc};
+  }
+  sigC.addEventListener('mousedown',function(e){drawing=true;var p=pos(e);sigX.beginPath();sigX.moveTo(p.x,p.y);});
+  sigC.addEventListener('mousemove',function(e){if(!drawing)return;var p=pos(e);sigX.lineTo(p.x,p.y);sigX.stroke();});
+  sigC.addEventListener('mouseup',function(){drawing=false;});
+  sigC.addEventListener('mouseleave',function(){drawing=false;});
+  sigC.addEventListener('touchstart',function(e){e.preventDefault();drawing=true;var p=pos(e);sigX.beginPath();sigX.moveTo(p.x,p.y);},{passive:false});
+  sigC.addEventListener('touchmove',function(e){e.preventDefault();if(!drawing)return;var p=pos(e);sigX.lineTo(p.x,p.y);sigX.stroke();},{passive:false});
+  sigC.addEventListener('touchend',function(){drawing=false;});
+  sigInit=true;
+}
+
+function clearSig(){if(sigX&&sigC) sigX.clearRect(0,0,sigC.width,sigC.height);}
+
+function downloadDeclaration(){
+  var now=new Date();
+  var fecha=now.toLocaleDateString('es-EC',{year:'numeric',month:'long',day:'numeric'});
+  var sigImg='';
+  if(sigC){var d=sigC.toDataURL();if(d.length>200) sigImg=d;}
+
+  var compromisos=[
+    'Compromiso 1 — Mi Seguridad Personal: Me comprometo a identificar los peligros en mi área de trabajo, usar el EPP correcto en todo momento y nunca iniciar una tarea sin entender completamente los riesgos.',
+    'Compromiso 2 — Cero Accidentes: Me comprometo a reportar TODOS los incidentes, cuasi-accidentes y condiciones inseguras que observe, sin miedo y de inmediato.',
+    'Compromiso 3 — Protección Ambiental: Me comprometo a gestionar responsablemente los residuos, prevenir derrames y reportar cualquier afectación ambiental.',
+    'Compromiso 4 — Cultura de Reporte: Me comprometo a utilizar las herramientas de reporte (tarjetas STOP, near miss, observaciones preventivas) de forma regular.',
+    'Compromiso 5 — Stop Work Authority: Me comprometo a ejercer mi derecho de detener cualquier trabajo inseguro, sin importar presiones operacionales.',
+    'Compromiso 6 — Cero Tolerancia al Alcohol: Me comprometo a ingresar a las instalaciones con 0.00 g/L de alcoholemia, sin excepción. Cualquier nivel de alcohol es causal de terminación inmediata del contrato.'
+  ];
+
+  var rows=compromisos.map(function(t){
+    return '<tr><td style="padding:9px 6px;border-bottom:1px solid #eee;font-size:13px;line-height:1.5;vertical-align:top">'
+      +'<span style="color:#CC0000;font-weight:bold;margin-right:8px">&#10003;</span>'+t+'</td></tr>';
+  }).join('');
+
+  var sigBlock = sigImg
+    ? '<img src="'+sigImg+'" style="max-height:45px;max-width:180px">'
+    : '';
+
+  var css = [
+    'body{font-family:Arial,sans-serif;margin:40px auto;max-width:800px;padding:0 20px}',
+    '@media print{body{margin:0;max-width:100%;padding:0}',
+    '.no-print{display:none!important}',
+    '.pg{border:4px double #CC0000!important;page-break-inside:avoid}',
+    '-webkit-print-color-adjust:exact;print-color-adjust:exact}',
+    '.pg{border:4px double #CC0000;padding:32px;border-radius:4px;position:relative}',
+    '.hd{text-align:center;border-bottom:3px solid #CC0000;padding-bottom:14px;margin-bottom:18px}',
+    '.co{font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:4px}',
+    '.title{font-size:22px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:#CC0000;margin:6px 0 4px}',
+    '.sub{font-size:12px;color:#888;font-style:italic}',
+    '.info{background:#f8f8f8;padding:14px;border-left:4px solid #CC0000;margin-bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+    '.ii{font-size:13px;font-weight:bold;color:#222}',
+    '.il{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:2px}',
+    '.sec{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#CC0000;border-bottom:2px solid #CC0000;padding-bottom:5px;margin-bottom:10px}',
+    'table{width:100%;border-collapse:collapse}',
+    '.sigs{display:flex;gap:30px;margin-top:28px}',
+    '.sb{flex:1;text-align:center}',
+    '.sl{border-bottom:1.5px solid #333;height:52px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}',
+    '.sn{font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;margin-top:5px}',
+    '.sr{font-size:10px;color:#888}',
+    '.ft{margin-top:22px;text-align:center;font-size:10px;color:#aaa;border-top:1px solid #eee;padding-top:10px}',
+    '.print-btn{display:block;margin:20px auto 28px;background:#CC0000;color:#fff;border:none;font-size:14px;font-weight:bold;letter-spacing:2px;padding:13px 36px;cursor:pointer;border-radius:4px}'
+  ].join('');
+
+  var html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">'
+    + '<title>Declaracion HSE - '+(P.full||'Participante')+'</title>'
+    + '<st'+'yle>'+css+'</st'+'yle>'
+    + '</head><body>'
+    + '<button class="print-btn no-print" onclick="window.print()">🖨️ IMPRIMIR / GUARDAR COMO PDF</button>'
+    + '<div class="pg">'
+    + '<div class="hd">'
+    + '<div class="co">SINOPEC International Petroleum Service Corporation — Ecuador</div>'
+    + '<div class="title">Declaración Personal de Compromisos HSE</div>'
+    + '<div class="sub">Trabajando Seguro, Protegiendo Vidas y el Medio Ambiente</div>'
+    + '</div>'
+    + '<div class="info">'
+    + '<div><span class="il">Nombre Completo</span><span class="ii">'+(P.full||'—')+'</span></div>'
+    + '<div><span class="il">Cédula / Pasaporte</span><span class="ii">'+(P.ced||'—')+'</span></div>'
+    + '<div><span class="il">Cargo / Posición</span><span class="ii">'+(P.car||'—')+'</span></div>'
+    + '<div><span class="il">Taladro / Facilidad</span><span class="ii">'+(P.tal||'—')+'</span></div>'
+    + '<div style="grid-column:1/-1"><span class="il">Fecha de Declaración</span><span class="ii">'+fecha+'</span></div>'
+    + '</div>'
+    + '<div class="sec">Compromisos Personales HSE</div>'
+    + '<table>'+rows+'</table>'
+    + '<div class="sigs">'
+    + '<div class="sb"><div class="sl">'+sigBlock+'</div>'
+    + '<div class="sn">'+(P.full||'Participante')+'</div>'
+    + '<div class="sr">'+(P.car||'')+(P.tal?' — '+P.tal:'')+'</div></div>'
+    + '<div class="sb"><div class="sl"></div><div class="sn">Supervisor / Rig Manager</div><div class="sr">SINOPEC Ecuador</div></div>'
+    + '</div>'
+    + '<div class="ft">Generado por Sistema HSE SINOPEC Ecuador &bull; '+fecha+'</div>'
+    + '</div>'
+    + '</body></html>';
+
+  // Create blob and download directly — no popup needed
+  try {
+    var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Compromisos_HSE_'+(P.full||'participante').replace(/\s+/g,'_')+'.html';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1000);
+  } catch(e) {
+    // Fallback: open in new tab for printing
+    var pw = window.open('','_blank');
+    if(pw){ pw.document.write(html); pw.document.close(); }
+    else { alert('Active las ventanas emergentes o use Chrome/Edge para descargar.'); }
+  }
+}
+
+function goTest(){done.push('m10');go('pg-test');}
+
+var BQ={
+A:[
+  {q:"¿Cuál de los 5 Principios de Cultura HSE implica que los líderes participan en recorridos de seguridad y detienen trabajos inseguros públicamente?",o:["Responsabilidad Individual","Comunicación Efectiva","Liderazgo Visible","Mejora Continua"],c:2},
+  {q:"¿Cuál afirmación refleja correctamente el principio de 'Disciplina Operacional' de SINOPEC?",o:["Seguir procedimientos solo cuando el supervisor está presente","Seguir procedimientos siempre, aunque nadie esté mirando","Reportar solo accidentes graves al supervisor","Llevar EPP únicamente en zonas de riesgo alto"],c:1},
+  {q:"Si observa una condición insegura sin que ocurra accidente, ¿cuál es la acción correcta según la Cultura HSE?",o:["Esperar a ver si alguien más la reporta","Ignorarla si no afecta su área directamente","Reportarla inmediatamente mediante tarjeta STOP o Near Miss","Comentársela a un compañero informalmente"],c:2},
+  {q:"Según el documento oficial de Cultura de Seguridad SINOPEC (中国石化安全文化), las tres Metas de Seguridad son: Cero Accidentes (零伤害), Cero Contaminación (零污染) y...",o:["Cero Violaciones (零容忍)","Cero Daños a la Propiedad (零事故)","Cero Paradas No Programadas","Cero Quejas de Comunidades"],c:1},
+  {q:"¿Cuántos elementos tiene la estructura del Sistema de Gestión HSE de SINOPEC?",o:["5 elementos","6 elementos","8 elementos","10 elementos"],c:2}
+],
+B:[
+  {q:"¿Cuál es el límite de alcoholemia permitido en instalaciones SINOPEC según la Política de Alcohol y Drogas?",o:["0.05 g/L","0.03 g/L","0.01 g/L","0.00 g/L — tolerancia cero"],c:3},
+  {q:"Las tarjetas STOP de la Política de Observación Preventiva sirven para:",o:["Autorizar trabajo en caliente","Reportar condiciones y actos inseguros sin represalias","Emitir permisos de trabajo especiales","Registrar la asistencia al turno"],c:1},
+  {q:"Según la Política de Alcohol, Drogas y Tabaquismo, ¿cuántas horas ANTES del ingreso a su jornada los trabajadores en días de descanso NO deben consumir bebidas alcohólicas?",o:["12 horas","24 horas","48 horas","No hay restricción fuera de las instalaciones"],c:2},
+  {q:"Según la Política de Observación Preventiva de SINOPEC, ¿cuántas tarjetas STOP mínimas debe generar cada trabajador por jornada?",o:["5 tarjetas","7 tarjetas","10 tarjetas","14 tarjetas"],c:3},
+  {q:"Según la Política de Alcohol, Drogas y Tabaquismo, ¿cuál es el nivel máximo de alcoholemia permitido para ingresar a instalaciones SINOPEC?",o:["0.05 g/L","0.03 g/L — igual al límite legal","0.01 g/L","0.00 g/L — tolerancia cero absoluta"],c:3}
+],
+C:[
+  {q:"¿Cuál es la consecuencia de presentarse con prueba de alcoholemia positiva (0.03 g/L) según el Reglamento Interno?",o:["Amonestación verbal documentada","Suspensión temporal de 3 días","Terminación inmediata del contrato","Traslado a otro taladro"],c:2},
+  {q:"¿Cuál de estas acciones es una FALTA LEVE según el Reglamento Interno?",o:["Presentarse bajo efectos del alcohol","Violación de normas de Well Control","Tardanza al turno por primera vez","Falsificación de registros de seguridad"],c:2},
+  {q:"La obligación de 'Confidencialidad' del Reglamento implica:",o:["No comentar sobre salarios con compañeros","No divulgar información técnica, operacional o financiera a terceros no autorizados","No hablar con personal de otras empresas en el campamento","No mencionar el nombre del cliente en conversaciones"],c:1},
+  {q:"La falsificación de registros de seguridad está clasificada como:",o:["Falta leve con amonestación verbal","Falta leve con amonestación escrita","Falta grave con posible acción legal","Infracción menor sin consecuencias"],c:2},
+  {q:"¿Cuál de estas es una FALTA GRAVE que implica terminación inmediata?",o:["No completar el reporte de EPP dañado a tiempo","Llegar 10 minutos tarde sin aviso previo","Abandono del puesto durante operaciones activas de perforación","No colocar el casco en área administrativa"],c:2}
+],
+D:[
+  {q:"¿Qué significa LOTO en seguridad industrial?",o:["Logística y Operaciones de Taladro Optimizado","Lock-Out/Tag-Out — Aislamiento de Energías","Lista de Operaciones y Trabajos Organizados","Labor Oversight and Task Operations"],c:1},
+  {q:"El By-Pass de un sistema de seguridad sin autorización escrita se clasifica como:",o:["Falta leve con advertencia","Falta grave con posible terminación","Error operacional perdonable en emergencias","Solo aplica si ocurre accidente como consecuencia"],c:1},
+  {q:"La prohibición de armas en instalaciones SINOPEC aplica incluso si:",o:["El arma es para defensa personal","El trabajador tiene porte legal del arma","Solo aplica en áreas operativas, no campamentos","Solo aplica para personal externo"],c:1},
+  {q:"¿Cuál de estas es una prohibición CONDUCTUAL (no operacional) en instalaciones SINOPEC?",o:["Trabajar sin certificación vigente","Modificar equipos sin autorización escrita","Juegos de azar y apuestas en instalaciones","Realizar izajes sin plan de levantamiento"],c:2},
+  {q:"La prohibición de trabajar sin Permiso de Trabajo aplica para trabajos en caliente, espacios confinados, altura, izaje y:",o:["Trabajos de limpieza en áreas operativas","Trabajo eléctrico en equipos energizados","Reuniones de seguridad en el piso del taladro","Charlas TBT en campo abierto"],c:1}
+],
+E:[
+  {q:"¿Cuántas Life Saving Rules IOGP cubre el curso de Cultura HSE SINOPEC Ecuador?",o:["7 reglas","8 reglas","9 reglas","10 reglas"],c:2},
+  {q:"Para entrar a un espacio confinado, la concentración máxima de H₂S permitida en la atmósfera es:",o:["5 ppm","1 ppm","10 ppm","25 ppm"],c:1},
+  {q:"La LSR de LOTO establece que el candado de aislamiento solo puede ser retirado por:",o:["El supervisor de turno","El técnico de mantenimiento senior","El propietario del candado (quien lo colocó)","El HSE Supervisor en campo"],c:2},
+  {q:"La Life Saving Rule de 'Línea de Fuego' aplica principalmente para:",o:["No quedar expuesto a fuerzas liberadas, cargas suspendidas o fluidos a presión","No pararse en áreas de tráfico vehicular pesado","No trabajar cerca de fuentes de ignición sin PTW","No operar equipos sin licencia vigente"],c:0},
+  {q:"¿Cuál es la primera acción al ejercer Stop Work Authority?",o:["Notificar al supervisor y esperar su decisión","Evacuar el área operativa inmediatamente","Decir 'STOP' claramente para que todos escuchen","Completar primero el reporte de Near Miss"],c:2}
+]
+};
+
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5;});}
+
+function startTest(){
+  tQ=[];
+  ['A','B','C','D','E'].forEach(function(k){
+    shuf(BQ[k]).slice(0,2).forEach(function(q){tQ.push(q);});
+  });
+  tQ=shuf(tQ);
+  tA={};
+  document.getElementById('test-start-area').style.display='none';
+  document.getElementById('test-area').style.display='block';
+  renderTest();
+}
+
+function renderTest(){
+  var box=document.getElementById('test-qbox');
+  box.innerHTML='';
+  tQ.forEach(function(q,i){
+    var d=document.createElement('div');
+    d.className='q-card';d.id='tc'+i;
+    var opts=q.o.map(function(o,j){
+      return'<div class="q-opt" onclick="pickAns('+i+','+j+',this)"><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</div>';
+    }).join('');
+    d.innerHTML='<div class="q-num">PREGUNTA '+(i+1)+' DE 10</div><div class="q-text">'+q.q+'</div>'+opts;
+    box.appendChild(d);
+  });
+  checkSubmit();
+}
+
+function pickAns(qi,val,el){
+  tA[qi]=val;
+  var card=document.getElementById('tc'+qi);
+  card.classList.add('ans');
+  card.querySelectorAll('.q-opt').forEach(function(o){o.style.pointerEvents='none';});
+  el.style.background='#FFF0F0';el.style.borderColor='var(--red)';
+  var fill=Math.round(Object.keys(tA).length/10*100);
+  document.getElementById('test-prog-fill').style.width=fill+'%';
+  checkSubmit();
+}
+
+function checkSubmit(){
+  document.getElementById('submit-btn').style.display=Object.keys(tA).length===tQ.length?'inline-block':'none';
+}
+
+async function submitTest(){
+  tSc=0;
+  tQ.forEach(function(q,i){if(tA[i]===q.c) tSc++;});
+  var pct=Math.round(tSc/10*100);
+  var passed=tSc>=8;
+  P.intentos=(P.intentos||0)+1;
+  if(P.dbId){
+    await supaUpdate('participantes',P.dbId,{
+      puntaje_examen:tSc,
+      estado:passed?'aprobado':'reprobado',
+      fecha_examen:new Date().toISOString(),
+      intentos_examen:P.intentos,
+      porcentaje_avance:100,
+      modulos_completados:10
+    });
+    await supaLog('examen','Intento '+P.intentos+' - puntaje '+tSc+'/10 - '+(passed?'APROBADO':'REPROBADO'));
+  }
+  go('pg-result');
+  var ra=document.getElementById('result-area');
+  if(passed){
+    ra.innerHTML='<div class="result-icon">🏆</div>'
+      +'<div class="result-h result-ok">APROBADO</div>'
+      +'<div class="result-p">Obtuvo <strong>'+tSc+'/10</strong> ('+pct+'%)</div>'
+      +'<div class="result-box result-box-ok">Ha completado satisfactoriamente el Curso de Cultura HSE SINOPEC Ecuador.</div>'
+      +'<div class="result-btns"><button class="btn-red" onclick="generarCert()" style="background:var(--green)">📜 VER CERTIFICADO</button></div>';
+  } else {
+    ra.innerHTML='<div class="result-icon">📚</div>'
+      +'<div class="result-h result-fail">REPROBADO</div>'
+      +'<div class="result-p">Obtuvo <strong>'+tSc+'/10</strong> ('+pct+'%). Mínimo: 80% (8/10).</div>'
+      +'<div class="result-box result-box-fail">Repase los módulos y vuelva a intentarlo.</div>'
+      +'<div class="result-btns">'
+      +'<button class="btn-red" onclick="go(\'pg-m1\')" style="background:#555">📖 REPASAR</button>'
+      +'<button class="btn-red" onclick="retryTest()">🔄 REPETIR</button>'
+      +'</div>';
+  }
+}
+
+function retryTest(){
+  tA={};tSc=0;
+  document.getElementById('test-area').style.display='none';
+  document.getElementById('test-start-area').style.display='block';
+  document.getElementById('test-prog-fill').style.width='0';
+  go('pg-test');
+}
+
+async function generarCert(){
+  var now=new Date();
+  var fecha=now.toLocaleDateString('es-EC',{year:'numeric',month:'long',day:'numeric'});
+  var code=P.certCode||('HSE-ECU-'+now.getFullYear()+'-'+String(Math.floor(Math.random()*900000)+100000));
+  P.certCode=code;
+  document.getElementById('c-nom').textContent=P.full||'PARTICIPANTE';
+  document.getElementById('c-rol').textContent=(P.car||'')+(P.tal?' — '+P.tal:'');
+  document.getElementById('c-score').textContent=tSc+'/10 ('+Math.round(tSc/10*100)+'%)';
+  document.getElementById('c-date').textContent=fecha;
+  document.getElementById('c-code').textContent=code;
+  document.getElementById('c-signom').textContent=(P.full||'PARTICIPANTE').toUpperCase();
+  document.getElementById('c-sigcar').textContent=P.car||'—';
+  document.getElementById('c-sigtal').textContent=P.tal||'Operaciones';
+  if(P.dbId){
+    await supaUpdate('participantes',P.dbId,{
+      certificado_codigo:code,
+      fecha_certificado:now.toISOString(),
+      tiene_firma:true
+    });
+    await supaLog('certificado','Certificado generado: '+code);
+  }
+  go('pg-cert');
+}
+</script>
+</body>
+</html>
